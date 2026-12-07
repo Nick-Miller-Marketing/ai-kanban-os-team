@@ -1,0 +1,60 @@
+# Roles
+
+> AI Business OS (team), created by Nick Miller, [Nick Miller Marketing](https://nickmillermarketing.com).
+
+When one person runs a business with AI agents, that person decides everything: what to work on, and how the agents work. On a team, those two jobs split. Without a clear owner for each, cards move without anyone deciding, agents get access nobody remembers giving, and rules drift.
+
+So every team names two roles. They are written at the top of `AGENTS.md`, under "Roles".
+
+## Outcome owner
+
+The person who owns **what** the team works on and what success looks like. Usually the founder or whoever runs the business.
+
+They own:
+
+- **The vision** and each domain's **definition of success**. Only they change them.
+- **Priorities.** Which epics and stories matter now.
+- **The board.** They are the only one who moves cards and changes statuses. Anyone can suggest a status change in a note; agents change a status only when the outcome owner says so.
+- **New domains, epics and stories.** Anyone can propose one. It gets created only after the outcome owner's yes to that specific one.
+
+Why only one person moves cards: the board is the team's single view of what's done and what's next. If everyone, and every agent, moves cards, nobody can trust it.
+
+## System owner
+
+The person who owns **how** the agents work. This role is easy to miss, because in a solo setup it's invisible: the owner just does it. On a team, someone has to.
+
+It's whoever owns the infrastructure and setup on the team. It could be the founder, an operations lead, or the most technical person. It doesn't need a developer; it needs someone careful who will keep at it.
+
+They own:
+
+- **The rules.** `AGENTS.md`, every domain's `AGENTS.md`, `CLAUDE.md` and the skills. Anyone can propose a change; the system owner makes it, through a pull request they merge.
+- **Access.** Who and which agents can reach which tools, at which level (the "Access" section of `AGENTS.md`). They add people and agents, and remove them the day someone leaves.
+- **Security.** Private repo, own logins and keys for everyone, no secrets in the repo, the board or chat.
+- **Token usage.** Keeping the team's AI use efficient: lean pages, the right plans and models, and watching for waste (see `docs/system-owner-decisions.md`).
+- **Setup.** They run setup first, then invite the rest of the team.
+- **Getting better.** They read the "Mistake:" notes agents leave on stories and turn them into better rules.
+
+## Team members
+
+Everyone else. They work from stories, with their own agents on their own computers, against the same board and the same rules.
+
+- They can read the board, work on stories, add dated notes, and propose stories, status changes and rule changes.
+- Their agents sign every note with the date, the person and the agent ("2026-03-14 - Sam via Claude Code:").
+- Their agents ask them before anything that can't be undone, and only if their "Access" line allows it.
+
+## One person, two hats
+
+On a team of two or three, one person often holds both roles, or the outcome owner is also a team member doing everyday work. That's fine. What matters is that each role has one named person, so nobody has to guess whose yes counts.
+
+## Who says yes to what
+
+| Decision | Who says yes |
+| --- | --- |
+| Vision, definitions of success | Outcome owner |
+| New domain, epic or story | Outcome owner |
+| Any status change | Outcome owner |
+| Rules (`AGENTS.md`, skills) | System owner |
+| Who or what gets access, at which level | System owner |
+| Plans, models, seats, token budgets | System owner, with the outcome owner where it costs money |
+| Publishing, sending, deleting, spending | The person the agent works for, if their Access line holds Level 3 for that tool |
+| Drafts, notes, reading | Nobody needs to; just do it |
