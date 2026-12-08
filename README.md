@@ -51,7 +51,7 @@ The full walk-through, from choosing plans to checking everyone's agents work, i
 
 - **A system owner.** The person who owns the infrastructure and setup on the team. They run setup first, then invite everyone else. Read [docs/roles.md](docs/roles.md) if you're not sure who that is.
 - **A Claude plan that includes Claude Code for each person**, with Claude Code installed on each computer ([how to install it](https://code.claude.com/docs/en/quickstart)). Which plan is the system owner's call ([docs/system-owner-decisions.md](docs/system-owner-decisions.md)).
-- **GitHub accounts.** Free ones are fine. The team's copy of the repo lives there, private, owned by the system owner or a GitHub organisation.
+- **GitHub accounts.** Free ones are fine. The team's copy of the repo lives there, private, owned by the system owner or a GitHub organisation. Each computer needs git, and ideally the GitHub CLI (`gh`); Claude Code can walk you through installing them.
 - **A Notion, Asana or ClickUp workspace the whole team is in**, for the board. Asana needs the Advanced plan or above (its free trial starts on Advanced). Tool-specific notes: [docs/asana-setup.md](docs/asana-setup.md), [docs/clickup-setup.md](docs/clickup-setup.md).
 
 ## Set up with one prompt (system owner)
@@ -74,7 +74,7 @@ Set me up with the AI Business OS for teams (https://github.com/Nick-Miller-Mark
 ## Quick start (system owner)
 
 1. **Get the repo.** On GitHub, click "Use this template" and choose **Private** for the team's copy, because it will hold your business details. Don't use Fork (forks of public repos are public), and never switch the copy to Public later: that would publish its whole history. Then clone it and open the folder in Claude Code.
-2. **Set up the board.** On Notion, duplicate the ready-made [AI Business OS Notion template](https://nickmillermarketing.notion.site/AI-Business-OS-Notion-template-42ac345575b481a28f6ac632e7b50a87) into the team's workspace. On ClickUp or Asana, skip this step: `/setup` builds the board for you.
+2. **Set up the board.** On Notion, duplicate the ready-made [AI Business OS Notion template](https://nickmillermarketing.notion.site/AI-Business-OS-Notion-template-42ac345575b481a28f6ac632e7b50a87) into a teamspace or shared page the whole team can open, not your private pages. On ClickUp or Asana, skip this step: `/setup` builds the board for you.
 3. **Connect Claude Code to the board** with the board's connector or MCP server, signed in with your own login. If a tool does need a key, keep it in your `.env`, never in a committed file.
 4. **Run `/setup`.** Claude Code interviews you (you're the outcome owner too, unless you name someone else), then fills in the roles, the team, a starting access list, the vision, the domains and a first epic with a few stories, and creates the domain folders. Or fill in the `[placeholders]` in `AGENTS.md` by hand.
 5. **Invite the team.** Add each person to the board and to the private repo. `/setup` ends with a checklist; the [team setup guide](docs/team-setup.md) has the full steps and the agent prompts.
