@@ -8,13 +8,13 @@ So every team names two roles. They are written at the top of `AGENTS.md`, under
 
 ## Outcome owner
 
-The person who owns **what** the team works on and what success looks like. Usually the founder or whoever runs the business.
+The person who owns **what** the team works on and what success looks like. For example the founder, a head of growth, a pod lead, an agency owner or a creative director. They make work clear: a story they move to Ready is one anyone can pick up and finish.
 
 They own:
 
 - **The vision** and each domain's **definition of success**. Only they change them.
 - **Priorities.** Which epics and stories matter now.
-- **The board.** They are the only one who moves cards and changes statuses. Anyone can suggest a status change in a note; agents change a status only when the outcome owner says so.
+- **The board.** They are the only one who moves work to Ready, and the only one who changes statuses. Anyone can suggest a status change in a note; agents change a status only when the outcome owner says so.
 - **New domains, epics and stories.** Anyone can propose one. It gets created only after the outcome owner's yes to that specific one.
 
 Why only one person moves cards: the board is the team's single view of what's done and what's next. If everyone, and every agent, moves cards, nobody can trust it.
@@ -31,7 +31,7 @@ They own:
 - **Access.** Who and which agents can reach which tools, at which level (the "Access" section of `AGENTS.md`). They add people and agents, and remove them the day someone leaves.
 - **Security.** Private repo, own logins and keys for everyone, no secrets in the repo, the board or chat.
 - **Token usage.** Keeping the team's AI use efficient: lean pages, the right plans and models, and watching for waste (see `docs/system-owner-decisions.md`).
-- **Setup.** They run setup first, then invite the rest of the team.
+- **Setup.** They run setup first, then invite the rest of the team ([team-setup.md](team-setup.md)). They hold full admin on everything the agents touch: the board, the repo, the AI plan and every connected tool.
 - **Getting better.** They read the "Mistake:" notes agents leave on stories and turn them into better rules.
 
 ## Team members

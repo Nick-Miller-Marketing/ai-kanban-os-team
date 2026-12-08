@@ -56,7 +56,7 @@ Use the board tool's connector, not the browser.
 
 Ask these in order, one at a time. Write down the owner's answers in their own words.
 
-1. **Roles.** Your name (you are the system owner, since you're running setup). Who is the outcome owner: the one person who owns the vision, the definitions of success and priorities, and the only one who moves cards and changes statuses? It can be you. Explain both roles in two lines if they're unsure (`docs/roles.md`).
+1. **Roles.** Your name (you are the system owner, since you're running setup). Who is the outcome owner? Give a few examples (founder, head of growth, pod lead, agency owner, creative director) and one line of guidance: the outcome owner makes work clear, and is the only one who moves work to Ready and changes statuses. It can be you. Keep it light; don't go into Kanban or scrum role definitions. If they're unsure, point them to `docs/roles.md`.
 2. **The team.** Everyone else who will work from the board: name, and what they work on in one line. Then, for each person, which tools their agents will use beyond the board (skipping is fine; the system owner adds them later).
 3. **Team chat.** Which chat the team uses (Slack, Teams, other) and a link to it, or "None".
 4. **The business.** Its name, and in a line or two what it sells and to whom.

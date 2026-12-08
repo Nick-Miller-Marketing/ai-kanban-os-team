@@ -37,6 +37,7 @@ A board tool works with this only if it can hold domains, epics and stories in t
 | `.claude/skills/end-session/` | Closes a session: summary, signed notes on the board, mistakes flagged, docs check, commit offer. |
 | `.claude/skills/new-domain/` | Adds a domain to the board and creates its folder. |
 | `.claude/skills/archive-domain/` | Archives a domain on the board and moves its folder to `domains/_archive/`. |
+| `docs/team-setup.md` | The team setup guide: plans, admin, setup, inviting the team, checking it works, and copy-paste agent prompts. |
 | `docs/roles.md` | The outcome owner and the system owner: what each owns, and who says yes to what. |
 | `docs/team-comms.md` | Team chat (Slack or whatever you use), with the rule that everything gets saved to the story. |
 | `docs/system-owner-decisions.md` | What the system owner decides for the team: plans, models, seats, token budgets. No recommendations, because they date fast. |
@@ -45,6 +46,8 @@ A board tool works with this only if it can hold domains, epics and stories in t
 | `docs/asana-setup.md`, `docs/clickup-setup.md` | Board-specific setup, including how teammates connect. |
 
 ## What you need
+
+The full walk-through, from choosing plans to checking everyone's agents work, is the [team setup guide](docs/team-setup.md). In short:
 
 - **A system owner.** The person who owns the infrastructure and setup on the team. They run setup first, then invite everyone else. Read [docs/roles.md](docs/roles.md) if you're not sure who that is.
 - **A Claude plan that includes Claude Code for each person**, with Claude Code installed on each computer ([how to install it](https://code.claude.com/docs/en/quickstart)). Which plan is the system owner's call ([docs/system-owner-decisions.md](docs/system-owner-decisions.md)).
@@ -74,7 +77,7 @@ Set me up with the AI Business OS for teams (https://github.com/Nick-Miller-Mark
 2. **Set up the board.** On Notion, duplicate the ready-made [AI Business OS Notion template](https://nickmillermarketing.notion.site/AI-Business-OS-Notion-template-42ac345575b481a28f6ac632e7b50a87) into the team's workspace. On ClickUp or Asana, skip this step: `/setup` builds the board for you.
 3. **Connect Claude Code to the board** with the board's connector or MCP server, signed in with your own login. If a tool does need a key, keep it in your `.env`, never in a committed file.
 4. **Run `/setup`.** Claude Code interviews you (and the outcome owner), then fills in the roles, the team, a starting access list, the vision, the domains and a first epic with a few stories, and creates the domain folders. Or fill in the `[placeholders]` in `AGENTS.md` by hand.
-5. **Invite the team.** Add each person to the board and to the private repo. `/setup` ends with a checklist.
+5. **Invite the team.** Add each person to the board and to the private repo. `/setup` ends with a checklist; the [team setup guide](docs/team-setup.md) has the full steps and the agent prompts.
 
 ## Joining a team that's already set up
 
@@ -82,7 +85,7 @@ Set me up with the AI Business OS for teams (https://github.com/Nick-Miller-Mark
 2. Clone the repo on your own computer and open the folder in Claude Code.
 3. Connect the board tool with **your own** login, never a shared one: for Asana or ClickUp, the "Teammates" section of its guide; for Notion, run the same connector command (`claude mcp add --transport http notion https://mcp.notion.com/mcp`) and sign in through `/mcp`.
 4. Read [docs/roles.md](docs/roles.md), and check your line under "Access" in `AGENTS.md`. If it's missing, ask the system owner.
-5. Don't run `/setup`. Point Claude Code at a story and start work.
+5. Don't run `/setup`. Paste the "First session" prompt from the [team setup guide](docs/team-setup.md), then point Claude Code at a story and start work.
 
 ## Working day to day
 
