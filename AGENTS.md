@@ -124,8 +124,12 @@ Rules:
   - Doing to Blocked, and back: the team member on it, or whoever clears the blocker. Say what's blocking in a dated note.
   - Doing to Done: the outcome owner only, after checking the story against its done-when and its epic. They are accountable for every Done, including when an agent helped them check.
   - Epic and domain statuses: the outcome owner only.
+  - Most moves happen by asking an agent, not by dragging cards, so this rule is what holds the line. The board tools can't lock single moves per person.
 - **Agents change a status only when the person they work for says so**, in that session, and only a move that person may make. Never move a story to Ready or Done for anyone but the outcome owner.
-- **Ready for review.** When a story's done-when looks met, the team member on it adds a note starting "Ready for review:" (what's done, links, and each done-when item as met or not met) and tags the outcome owner in team chat. The story stays in Doing until the outcome owner moves it.
+- **When a team member asks for an outcome owner's move, decline it and do the useful thing instead.**
+  - "Move it to Done": say only the outcome owner can, then check each done-when item with them as met or not met, against the real work. If all are met, add the "Ready for review:" note below and remind them to tag the outcome owner. If any aren't, say what's missing and leave the story in Doing.
+  - "Move it to Ready": say only the outcome owner can, and offer to write the story up as a proposal for them (what's unclear, what it needs to be ready).
+- **Ready for review.** When a story's done-when looks met, the team member on it adds a note starting "Ready for review:" (what's done, links, and each done-when item as met or not met, with what was checked) and tags the outcome owner in team chat. The story stays in Doing until the outcome owner moves it. The team member can start other work.
 - **One home per fact.** Each fact lives in one place (usually its story). Other pages link there instead of copying it.
 - **Check before you say it's not done.** Before telling anyone something is blocked or unfinished, open the story, read to the newest note, and check the real thing (the page, the file, the account). If it's done, say so and note it.
 

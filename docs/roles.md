@@ -13,7 +13,7 @@ The person who owns **what** the team works on and what success looks like. For 
 They own:
 
 - **The vision** and each domain's **definition of success**. Only they change them.
-- **Priorities.** Which epics and stories matter now.
+- **Priorities.** Accountable for which epics and stories matter now. How the team agrees on them together is up to the team.
 - **Both ends of the board.** They are the only one who moves a story to Ready (the work is clear) and to Done (the work meets its done-when). Team members move their own stories between Ready, Doing and Blocked. Epic and domain statuses are the outcome owner's too.
 - **Every Done.** Before moving a story to Done, they check it against its done-when and its epic, themselves or with an agent's help. If a story marked Done doesn't meet its done-when, that's on the outcome owner, not the team member and not the agent. That's why they make work clear before it goes to Ready.
 - **New domains, epics and stories.** Anyone can propose one. It gets created only after the outcome owner's yes to that specific one.
@@ -21,6 +21,8 @@ They own:
 Why one person holds both ends: the board is the team's single view of what's done and what's next. If work goes to Ready before it's clear, or to Done before it's checked, nobody can trust it. Holding both ends makes one person accountable for both.
 
 Team members flag finished work with a "Ready for review:" note on the story and a tag in team chat (see "Writing to the board" in `AGENTS.md`). Some teams add a "Review" column before Done instead; teams that want one can add it themselves.
+
+The board tools can't stop one person making one status move while allowing another, so the line is held by the agents: a team member's agent declines a move to Ready or Done, checks the done-when with them instead, and writes the "Ready for review:" note. Everyone still sees and edits the board. A person can still drag a card by hand; the weekly board review catches that.
 
 ## System owner
 

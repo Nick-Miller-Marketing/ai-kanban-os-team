@@ -30,7 +30,7 @@ Rules:
 
 - Notes go in the page body, never only in a comment.
 - Notes go on stories and context pages only, never on a domain or epic page (see "Writing to the board" in `AGENTS.md`).
-- Don't create a story or epic without the outcome owner's yes to that specific one; suggest it in step 5 instead. Change a status only when the person you work for says so, and only a move they may make ("Statuses: who moves what" in `AGENTS.md`). If a story's done-when looks met, offer to add a "Ready for review:" note instead of moving it to Done, and remind the person to tag the outcome owner in team chat.
+- Don't create a story or epic without the outcome owner's yes to that specific one; suggest it in step 5 instead. Change a status only when the person you work for says so, and only a move they may make ("Statuses: who moves what" in `AGENTS.md`). If a story's done-when looks met and the person you work for isn't the outcome owner, check each done-when item with them as met or not met, against the real work, before offering a "Ready for review:" note with that list (see "When a team member asks for an outcome owner's move" in `AGENTS.md`). Don't move it to Done, and remind them to tag the outcome owner in team chat.
 - If work this session doesn't match any story, list it in step 5 as a question.
 - If the board connector fails, reconnect it or tell the person you work for. Don't skip the notes.
 

@@ -69,6 +69,8 @@ The system owner, for each teammate:
 4. Checks their line under "Access" in `AGENTS.md` is right. If they have no line yet, use the "Add a teammate" prompt below.
 5. If your GitHub plan supports it, protects main so changes only come in through pull requests that the system owner merges.
 
+**Who moves statuses.** None of the three tools can stop one person making one status move while allowing another. The agents hold the line instead (see "Statuses: who moves what" in `AGENTS.md`). A strict team can give teammates a lower board permission so only the outcome owner can change anything. The cost: each person's agent uses that person's login, so their agents can't move stories to Doing or Blocked either, and on Notion they can't add notes to story pages. Most teams shouldn't.
+
 Then each teammate, on their own computer:
 
 1. Installs Claude Code and signs in with their own account.
@@ -125,7 +127,7 @@ List the stories changed in the last [7] days (filter by last edited date; don't
 ### Weekly board review (outcome owner)
 
 ```text
-Show me the board as it stands. First, stories still in Doing that have a "Ready for review:" note. Then stories in Doing and Blocked, with each one's current-state block in one line, and any new stories teammates proposed in their notes this week. Don't change anything. I'll tell you which stories to move and which proposals to accept.
+Show me the board as it stands. First, stories still in Doing that have a "Ready for review:" note. Then any story moved to Ready or Done this week by someone other than me, where the board shows who moved it. Then stories in Doing and Blocked, with each one's current-state block in one line, and any new stories teammates proposed in their notes this week. Don't change anything. I'll tell you which stories to move and which proposals to accept.
 ```
 
 ### Can I mark this Done? (outcome owner)
