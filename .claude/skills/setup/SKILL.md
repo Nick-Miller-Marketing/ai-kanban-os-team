@@ -1,6 +1,6 @@
 ---
 name: setup
-description: First-time setup of the team's business OS, run by the system owner. Interviews them (and the outcome owner) one question at a time, names the outcome owner and system owner, lists the team and their starting access, then fills in the board (vision, the Infrastructure domain, their own domains with definitions of success, optional context, a first epic and a few stories), creates one folder per domain, and fills in the placeholders in AGENTS.md. Use when the owner says "set up", "setup", "get me started", "first-time setup" or "fill in my board", or has just copied the repo and duplicated the board template. Do NOT use to add one domain to a board that's already set up (that is new-domain).
+description: First-time setup of the team's business OS, run by the system owner. Interviews them one question at a time, confirms who holds the outcome owner role (them, unless they name someone else), lists the team and their starting access, then fills in the board (vision, the Infrastructure domain, their own domains with definitions of success, optional context, a first epic and a few stories), creates one folder per domain, and fills in the placeholders in AGENTS.md. Use when the owner says "set up", "setup", "get me started", "first-time setup" or "fill in my board", or has just copied the repo and duplicated the board template. Do NOT use to add one domain to a board that's already set up (that is new-domain).
 ---
 
 > AI Business OS (team), created by Nick Miller, [Nick Miller Marketing](https://nickmillermarketing.com).
@@ -9,7 +9,7 @@ description: First-time setup of the team's business OS, run by the system owner
 
 Takes the team from an empty board to a working one in one session. The system owner runs it first, then invites the rest of the team (step 6). Ask one question at a time. There is no time limit: go at their pace, and let people who know their answers move faster.
 
-In this skill, "the owner" means the system owner running setup. The vision, the definitions of success, the first epic and its stories belong to the outcome owner: those answers and that yes must be theirs (see `docs/roles.md`). If the outcome owner isn't in the session, the system owner gets their answers and their yes, in their own words, before anything is created; anything still missing stays a placeholder.
+In this skill, "the owner" means the person running setup. They are the system owner, and usually the outcome owner too. The vision, the definitions of success, the first epic and its stories belong to the outcome owner: those answers and that yes must be theirs (see `docs/roles.md`). If the owner names someone else as outcome owner and that person isn't in the session, the system owner gets their answers and their yes, in their own words, before anything is created; anything still missing stays a placeholder.
 
 **The board's structure is fixed.** Fill in pages and add rows only. Never add, rename or delete a database, list, field, property or status option. If something seems to need a structure change, stop and tell the owner instead. ClickUp and Asana are the exceptions: setup builds their structure (see "ClickUp layout" and "Asana layout").
 
@@ -56,7 +56,11 @@ Use the board tool's connector, not the browser.
 
 Ask these in order, one at a time. Write down the owner's answers in their own words.
 
-1. **Roles.** Your name (you are the system owner, since you're running setup). Who is the outcome owner? Give a few examples (founder, head of growth, pod lead, agency owner, creative director) and one line of guidance: the outcome owner makes work clear, and is the only one who moves work to Ready and changes statuses. It can be you. Keep it light; don't go into Kanban or scrum role definitions. If they're unsure, point them to `docs/roles.md`.
+1. **Roles.** Ask their name. Tell them they're the system owner, since they're running setup, and that they're also the outcome owner unless they say otherwise. The outcome owner makes work clear, and is the only one who moves work to Ready and changes statuses. Don't ask who it is; ask them to confirm in one line: "If that's you, leave it as is. If it's someone else, tell me who." If it's someone else, write down their name and tell the owner what that person needs:
+   - on the board: edit access to the vision page, every domain page, and every epic and story, including statuses (in Notion, "Can edit" on the board page; in Asana, editor on the portfolios, goals and projects; in ClickUp, edit access to the Space);
+   - an "Access" line in `AGENTS.md`: the board at Level 2, plus "changes statuses, and creates domains, epics and stories with their own yes";
+   - their answers and their yes on the vision, definitions of success, first epic and stories (see the note at the top of this skill).
+   Keep it light; don't go into Kanban or scrum role definitions. If they want more, point them to `docs/roles.md`.
 2. **The team.** Everyone else who will work from the board: name, and what they work on in one line. Then, for each person, which tools their agents will use beyond the board (skipping is fine; the system owner adds them later).
 3. **Team chat.** Which chat the team uses (Slack, Teams, other) and a link to it, or "None".
 4. **The business.** Its name, and in a line or two what it sells and to whom.

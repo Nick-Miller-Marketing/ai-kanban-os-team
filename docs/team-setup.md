@@ -11,7 +11,7 @@ Roles used below are explained in [roles.md](roles.md).
 Have these in hand before anyone installs anything:
 
 - **A system owner.** Whoever owns the infrastructure and setup on the team. It could be the founder or someone else. They run everything in this guide.
-- **An outcome owner.** The person who owns what the team works on, for example the founder, a head of growth, a pod lead, an agency owner or a creative director. They make work clear, and they are the only one who moves work to Ready and changes statuses. One person can hold both roles.
+- **An outcome owner.** The person who owns what the team works on: they make work clear, and they are the only one who moves work to Ready and changes statuses. Usually that's whoever is setting this up, so the system owner holds both roles. If it's someone else, `/setup` tells you which permissions to give them.
 - **The list of teammates**, with what each one works on.
 - **A board workspace** (Notion, Asana or ClickUp) that everyone is in. Asana needs the Advanced plan or above.
 - **A GitHub account for each person.** Free ones are fine.
@@ -39,11 +39,11 @@ The system owner needs admin access to everything the team's agents touch, so th
 
 1. Install Claude Code ([how to install it](https://code.claude.com/docs/en/quickstart)).
 2. Open Claude Code in an empty folder and paste the setup prompt from the README ("Set up with one prompt (system owner)"). It makes the team's private copy of the repo and connects the board.
-3. Open a new Claude Code session in the new folder and type `/setup`. Have the outcome owner with you if you can: the vision, the definitions of success and the first stories need their answers and their yes.
+3. Open a new Claude Code session in the new folder and type `/setup`. It treats you as the outcome owner unless you name someone else. If you do, have them with you if you can: the vision, the definitions of success and the first stories need their answers and their yes.
 
 `/setup` asks, one question at a time:
 
-- who the outcome owner is, and who else is on the team;
+- your name, whether you're also the outcome owner (and, if not, who is and what access to give them), and who else is on the team;
 - which team chat you use;
 - the business, the vision, the domains and their definitions of success, a few facts per domain, a first epic and its stories.
 

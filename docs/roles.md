@@ -44,7 +44,7 @@ Everyone else. They work from stories, with their own agents on their own comput
 
 ## One person, two hats
 
-On a team of two or three, one person often holds both roles, or the outcome owner is also a team member doing everyday work. That's fine. What matters is that each role has one named person, so nobody has to guess whose yes counts.
+Usually the person who sets the system up holds both roles; `/setup` assumes so unless they name someone else as outcome owner. On a team of two or three, one person often holds both roles, or the outcome owner is also a team member doing everyday work. That's fine. What matters is that each role has one named person, so nobody has to guess whose yes counts.
 
 ## Who says yes to what
 
