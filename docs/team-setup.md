@@ -11,7 +11,7 @@ Roles used below are explained in [roles.md](roles.md).
 Have these in hand before anyone installs anything:
 
 - **A system owner.** Whoever owns the infrastructure and setup on the team. It could be the founder or someone else. They run everything in this guide.
-- **An outcome owner.** The person who owns what the team works on: they make work clear, and they are the only one who moves work to Ready and changes statuses. Usually that's whoever is setting this up, so the system owner holds both roles. If it's someone else, `/setup` tells you which permissions to give them.
+- **An outcome owner.** The person who owns what the team works on: they make work clear, they are the only one who moves stories to Ready and to Done, and they're accountable for every Done. Usually that's whoever is setting this up, so the system owner holds both roles. If it's someone else, `/setup` tells you which permissions to give them.
 - **The list of teammates**, with what each one works on.
 - **A board workspace** (Notion, Asana or ClickUp) that everyone is in. Asana needs the Advanced plan or above.
 - **A GitHub account for each person.** Free ones are fine.
@@ -59,7 +59,7 @@ On the board, add one context page under the Infrastructure domain, "How our AI 
 
 The system owner, for each teammate:
 
-1. Adds them to the board workspace, with access to the board.
+1. Adds them to the board workspace, with edit access to the board's stories, so they can move the ones they work on.
 2. Adds them to the team's private repo on GitHub as a collaborator.
 3. Gives them a seat on the AI plan (or confirms they have their own).
 4. Checks their line under "Access" in `AGENTS.md` is right.
@@ -86,7 +86,7 @@ Do this once everyone has joined:
 - [ ] Each person's Claude Code can open the board and read a story.
 - [ ] Each person adds one test note to the first story, signed "YYYY-MM-DD - [Name] via Claude Code:".
 - [ ] One teammate runs `/end-session`; it offers a branch and pull request, and the system owner merges it.
-- [ ] The outcome owner moves one story to Ready. Nobody else changed a status.
+- [ ] The outcome owner moves one story to Ready. A teammate moves it to Doing, then adds a "Ready for review:" note and tags the outcome owner. Only the outcome owner moves it to Done.
 - [ ] Every person and agent has a line under "Access", and nobody shares a login or key.
 - [ ] "How our AI setup works" is on the board.
 
@@ -121,7 +121,13 @@ Search the board for notes starting "Mistake:" from the last [7] days. List each
 ### Weekly board review (outcome owner)
 
 ```text
-Show me the board as it stands: stories in Doing and Blocked, with each one's current-state block in one line, and any status changes or new stories teammates suggested in their notes this week. Don't change anything. I'll tell you which statuses to change and which proposals to accept.
+Show me the board as it stands. First, stories still in Doing that have a "Ready for review:" note. Then stories in Doing and Blocked, with each one's current-state block in one line, and any new stories teammates proposed in their notes this week. Don't change anything. I'll tell you which stories to move and which proposals to accept.
+```
+
+### Can I mark this Done? (outcome owner)
+
+```text
+Check [story link] before I mark it Done. Read the story, its done-when, its epic and the newest notes, and open the real work it links to. List each done-when item as met or not met, with what you checked, and flag anything the epic needs that the story missed. Don't change the status: the call, and the responsibility for it, are mine.
 ```
 
 ### Token check (system owner)

@@ -14,10 +14,13 @@ They own:
 
 - **The vision** and each domain's **definition of success**. Only they change them.
 - **Priorities.** Which epics and stories matter now.
-- **The board.** They are the only one who moves work to Ready, and the only one who changes statuses. Anyone can suggest a status change in a note; agents change a status only when the outcome owner says so.
+- **Both ends of the board.** They are the only one who moves a story to Ready (the work is clear) and to Done (the work meets its done-when). Team members move their own stories between Ready, Doing and Blocked. Epic and domain statuses are the outcome owner's too.
+- **Every Done.** Before moving a story to Done, they check it against its done-when and its epic, themselves or with an agent's help. If a story marked Done doesn't meet its done-when, that's on the outcome owner, not the team member and not the agent. That's why they make work clear before it goes to Ready.
 - **New domains, epics and stories.** Anyone can propose one. It gets created only after the outcome owner's yes to that specific one.
 
-Why only one person moves cards: the board is the team's single view of what's done and what's next. If everyone, and every agent, moves cards, nobody can trust it.
+Why one person holds both ends: the board is the team's single view of what's done and what's next. If work goes to Ready before it's clear, or to Done before it's checked, nobody can trust it. Holding both ends makes one person accountable for both.
+
+Team members flag finished work with a "Ready for review:" note on the story and a tag in team chat (see "Writing to the board" in `AGENTS.md`). Some teams add a "Review" column before Done instead; teams that want one can add it themselves.
 
 ## System owner
 
@@ -38,9 +41,10 @@ They own:
 
 Everyone else. They work from stories, with their own agents on their own computers, against the same board and the same rules.
 
-- They can read the board, work on stories, add dated notes, and propose stories, status changes and rule changes.
+- They can read the board, work on stories, add dated notes, move the stories they work on from Ready to Doing and between Doing and Blocked, and propose stories and rule changes. When a story's done-when looks met, they add a "Ready for review:" note and tag the outcome owner.
 - Their agents sign every note with the date, the person and the agent ("2026-03-14 - Sam via Claude Code:").
 - Their agents ask them before anything that can't be undone, and only if their "Access" line allows it.
+- Their agents change a status only when they say so, and only a move they may make.
 
 ## One person, two hats
 
@@ -52,7 +56,8 @@ Usually the person who sets the system up holds both roles; `/setup` assumes so 
 | --- | --- |
 | Vision, definitions of success | Outcome owner |
 | New domain, epic or story | Outcome owner |
-| Any status change | Outcome owner |
+| Story to Ready, story to Done, epic and domain statuses | Outcome owner |
+| Story from Ready to Doing, Doing to Blocked and back | The team member on it |
 | Rules (`AGENTS.md`, skills) | System owner |
 | Who or what gets access, at which level | System owner |
 | Plans, models, seats, token budgets | System owner, with the outcome owner where it costs money |

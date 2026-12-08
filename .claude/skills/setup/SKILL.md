@@ -56,9 +56,9 @@ Use the board tool's connector, not the browser.
 
 Ask these in order, one at a time. Write down the owner's answers in their own words.
 
-1. **Roles.** Ask their name. Tell them they're the system owner, since they're running setup, and that they're also the outcome owner unless they say otherwise. The outcome owner makes work clear, and is the only one who moves work to Ready and changes statuses. Don't ask who it is; ask them to confirm in one line: "If that's you, leave it as is. If it's someone else, tell me who." If it's someone else, write down their name and tell the owner what that person needs:
+1. **Roles.** Ask their name. Tell them they're the system owner, since they're running setup, and that they're also the outcome owner unless they say otherwise. The outcome owner makes work clear, is the only one who moves stories to Ready and to Done, and is accountable for every Done. Team members move their own stories between Ready, Doing and Blocked. Don't ask who it is; ask them to confirm in one line: "If that's you, leave it as is. If it's someone else, tell me who." If it's someone else, write down their name and tell the owner what that person needs:
    - on the board: edit access to the vision page, every domain page, and every epic and story, including statuses (in Notion, "Can edit" on the board page; in Asana, editor on the portfolios, goals and projects; in ClickUp, edit access to the Space);
-   - an "Access" line in `AGENTS.md`: the board at Level 2, plus "changes statuses, and creates domains, epics and stories with their own yes";
+   - an "Access" line in `AGENTS.md`: the board at Level 2, plus "moves stories to Ready and to Done, changes epic and domain statuses, and creates domains, epics and stories with their own yes";
    - their answers and their yes on the vision, definitions of success, first epic and stories (see the note at the top of this skill).
    Keep it light; don't go into Kanban or scrum role definitions. If they want more, point them to `docs/roles.md`.
 2. **The team.** Everyone else who will work from the board: name, and what they work on in one line. Then, for each person, which tools their agents will use beyond the board (skipping is fine; the system owner adds them later).
@@ -85,7 +85,7 @@ Show, in a short list:
 - the first epic, with its domain, definition of done and status "Planned", and its stories, each with its epic, domain and done-when, status "To do"
 - one folder per domain: `domains/<folder-name>/` with `AGENTS.md`, `CLAUDE.md` and `context.md`
 - the placeholders to fill in the top-level `AGENTS.md`, including "Roles" (outcome owner, system owner, team members) and "Team chat"
-- a starting "Access" list, sorted with the two questions in `AGENTS.md`: each person - the board tool: Level 2 (read, add notes and drafts; statuses only for the outcome owner); the system owner - the board tool and this repo: Level 3 (admin). Add any other tools from the interview at the level the two questions give, and ask the system owner to confirm each line
+- a starting "Access" list, sorted with the two questions in `AGENTS.md`: each person - the board tool: Level 2 (read, add notes and drafts, move their own stories from Ready to Doing and between Doing and Blocked); the outcome owner's line adds moving stories to Ready and to Done, and epic and domain statuses; the system owner - the board tool and this repo: Level 3 (admin). Add any other tools from the interview at the level the two questions give, and ask the system owner to confirm each line
 - what happens to the sample: kept, or deleted (deleting needs this yes)
 
 For ClickUp, show the "ClickUp layout" with the owner's names instead, plus the status dry run. The "Active" and "Planned" statuses are Notion only, because ClickUp Folders and Lists have no status.
@@ -122,7 +122,7 @@ Open the board and confirm: the Vision page is filled in, every domain has a def
 2. Suggest the next step: the first story, as a clickable link to its page, to start work on, then close the session with `end-session`.
 3. Offer to commit the new folders and `AGENTS.md` (show the files first; commit only with the owner's yes). This first commit goes straight to main, since it's the system owner's own setup; from now on, changes come through pull requests. If the folder isn't a git repo (for example it came from a ZIP), skip this and say so. Before any push, follow "Keep the team's copy private" in `AGENTS.md`.
 4. **Invite the team.** Tell the system owner what to do next, as a short checklist (inviting people sends them emails, so do it only with their yes, or let them click it themselves):
-   - Add each teammate to the board tool, with access to the board.
+   - Add each teammate to the board tool, with edit access to the board's stories, so they can move the ones they work on.
    - Add each teammate to the private repo on GitHub as a collaborator.
    - If the GitHub plan supports it, protect main so changes come in through pull requests that only the system owner merges.
    - Each teammate then: clones the repo on their own computer, connects the board tool there with their own login (the "Teammates" section of `docs/asana-setup.md` or `docs/clickup-setup.md`; for Notion, the same connector command as the system owner, signed in with their own Notion account), and starts Claude Code in the folder. They don't run `/setup`.

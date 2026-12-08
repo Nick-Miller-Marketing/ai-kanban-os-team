@@ -82,7 +82,7 @@ Asana won't let Claude Code do these, so setup lists them for you:
 ## After setup
 
 - Open your first story and start work on it. Setup gives you the link.
-- The outcome owner moves tasks through To do, Ready, Doing, Blocked and Done as work moves. Nobody else changes a status.
+- The outcome owner moves tasks to Ready and to Done. Team members move the tasks they work on from Ready to Doing, and between Doing and Blocked. Agents move a task only when the person they work for says so.
 - Add new facts as new records in the domain's Context table.
 - Close each working session with `end-session` in Claude Code, so notes land on the stories you worked on.
 

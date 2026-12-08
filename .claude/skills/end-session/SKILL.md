@@ -30,7 +30,7 @@ Rules:
 
 - Notes go in the page body, never only in a comment.
 - Notes go on stories and context pages only, never on a domain or epic page (see "Writing to the board" in `AGENTS.md`).
-- Don't change a status, and don't create a story or epic, without the outcome owner's yes to that specific one. Suggest them in step 5 instead, for the person you work for to raise with the outcome owner.
+- Don't create a story or epic without the outcome owner's yes to that specific one; suggest it in step 5 instead. Change a status only when the person you work for says so, and only a move they may make ("Statuses: who moves what" in `AGENTS.md`). If a story's done-when looks met, offer to add a "Ready for review:" note instead of moving it to Done, and remind the person to tag the outcome owner in team chat.
 - If work this session doesn't match any story, list it in step 5 as a question.
 - If the board connector fails, reconnect it or tell the person you work for. Don't skip the notes.
 
@@ -59,7 +59,7 @@ Print:
 Done: [2-3 lines]
 Next: [the next useful step, from the board]
 Board: [which stories and pages got notes, or "Nothing"]
-Questions: [stories or status changes for the outcome owner, rule changes for the system owner, unmatched work, or "None"]
+Questions: [stories ready for review or new stories for the outcome owner, rule changes for the system owner, unmatched work, or "None"]
 Mistakes: [Mistake notes added, or "None"]
 Blockers: [open issues, or "None"]
 ```

@@ -58,7 +58,7 @@ A few things that look odd but are on purpose:
 
 - Open your first story and start work on it. Setup gives you the link.
 - Share the Vision Doc and every Context Doc with the workspace (see "What you need"), so teammates and their agents can read them.
-- The outcome owner moves tasks through to do, ready, doing, blocked and done as work moves. Nobody else changes a status.
+- The outcome owner moves tasks to ready and to done. Team members move the tasks they work on from ready to doing, and between doing and blocked. Agents move a task only when the person they work for says so.
 - Add new facts as new sub-pages in the domain's Context Doc.
 - Close each working session with `end-session` in Claude Code, so notes land on the stories you worked on.
 

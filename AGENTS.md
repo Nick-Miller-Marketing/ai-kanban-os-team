@@ -17,7 +17,7 @@ Only the system owner changes this file (see "Roles"). Lines in `[square bracket
 
 Every team has two named roles. One person can hold both, and either can also do everyday work. Full explanation: `docs/roles.md`.
 
-- **Outcome owner:** [Name]. Owns the board and the outcomes: the vision, each domain's definition of success, priorities, and which work gets done. The only person who moves cards and changes statuses, and the one who says yes to new domains, epics and stories.
+- **Outcome owner:** [Name]. Owns the board and the outcomes: the vision, each domain's definition of success, priorities, and which work gets done. The only person who moves stories to Ready and to Done, accountable for every Done, and the one who says yes to new domains, epics and stories.
 - **System owner:** [Name]. Owns how the agents work: this file and every other rules file, who and what can reach which tools (see "Access"), security, keys, and token usage. Runs setup, adds people and agents, and merges changes to this repo.
 - **Team members:** one line each: name - what they work on.
   - [Name] - [what they work on]
@@ -118,7 +118,14 @@ Rules:
 - **Notes after work.** After work that moves something forward, add a dated note to the story's page body in the same turn: what was done, what's left, links. Notes go in the page body, not in comments, so every agent can read them.
 - **Decisions go on the board in the same turn.** A decision is anything someone with the right to make it says that changes how work is done or prioritised: a rule, a priority, a yes or no, a change of scope. Add one dated line with their exact words and their name to the story or context page it belongs to. A decision that changes a domain's definition of success or an epic's outcome or done-when needs the outcome owner, and updates that field with a one-line dated "Changed with [outcome owner]'s yes" next to it. If there is no clear home, ask where it goes.
 - **New domains, epics and stories need the outcome owner's yes.** Anyone can propose them (title, domain, epic, done-when). Create one only after the outcome owner says yes to that specific one, and write "Created with [outcome owner]'s yes, YYYY-MM-DD" in it.
-- **Statuses belong to the outcome owner.** Change a status only when the outcome owner tells you to. Others can suggest a status change in a note.
+- **Statuses: who moves what.** Stories move through To do, Ready, Doing, Blocked and Done.
+  - To do to Ready: the outcome owner only. Ready means the work is clear enough for anyone on the team to pick up and finish.
+  - Ready to Doing: any team member, when they pick the story up. Put their name in the current-state block ("who's on it").
+  - Doing to Blocked, and back: the team member on it, or whoever clears the blocker. Say what's blocking in a dated note.
+  - Doing to Done: the outcome owner only, after checking the story against its done-when and its epic. They are accountable for every Done, including when an agent helped them check.
+  - Epic and domain statuses: the outcome owner only.
+- **Agents change a status only when the person they work for says so**, in that session, and only a move that person may make. Never move a story to Ready or Done for anyone but the outcome owner.
+- **Ready for review.** When a story's done-when looks met, the team member on it adds a note starting "Ready for review:" (what's done, links, and each done-when item as met or not met) and tags the outcome owner in team chat. The story stays in Doing until the outcome owner moves it.
 - **One home per fact.** Each fact lives in one place (usually its story). Other pages link there instead of copying it.
 - **Check before you say it's not done.** Before telling anyone something is blocked or unfinished, open the story, read to the newest note, and check the real thing (the page, the file, the account). If it's done, say so and note it.
 

@@ -9,7 +9,7 @@ Created by Nick Miller, [Nick Miller Marketing](https://nickmillermarketing.com)
 ## How it works
 
 - **The board** (Notion, Asana or ClickUp) holds the team's vision, its domains with their definitions of success, and the epics and stories under them. Every story keeps its own dated notes, signed by person and agent, so anyone can pick it up cold.
-- **Two roles.** The **outcome owner** owns the board and the outcomes: the vision, priorities, and the only one who moves cards. The **system owner** owns how the agents work: `AGENTS.md`, access, security and token usage. One person can hold both. See [docs/roles.md](docs/roles.md).
+- **Two roles.** The **outcome owner** owns the board and the outcomes: the vision, priorities, and the only one who moves work to Ready and to Done. The **system owner** owns how the agents work: `AGENTS.md`, access, security and token usage. One person can hold both. See [docs/roles.md](docs/roles.md).
 - **`AGENTS.md`** tells every agent how to work: who it works for, what it can reach, what it must ask first, how to log work and decisions, how to flag its own mistakes, and how to keep story pages short.
 - **This repo** is the team's shared, private copy. Everyone clones it; only the system owner merges changes to it.
 - **Each person's Claude Code** reads the rules, opens the story, does the work, and writes back to the board, signed with that person's name.
@@ -93,7 +93,7 @@ Set me up with the AI Business OS for teams (https://github.com/Nick-Miller-Mark
 2. **Work from stories.** Open Claude Code in the folder and say "work on" followed by the story link.
 3. **End every session with `/end-session`.** It adds signed notes to the stories you worked on, flags any mistakes, and offers to commit on a branch and open a pull request for the system owner.
 4. **Talk in team chat, record on the story.** If it isn't on the story, it didn't happen ([docs/team-comms.md](docs/team-comms.md)).
-5. **Suggest, don't change.** Status changes and new stories go to the outcome owner; rule and access changes go to the system owner.
+5. **Move your own stories, suggest the rest.** Move stories you work on from Ready to Doing, and to Blocked and back. When one is finished, add a "Ready for review:" note and tag the outcome owner, who checks it and moves it to Done. New stories go to the outcome owner; rule and access changes go to the system owner.
 6. **Add or retire domains** with `/new-domain` and `/archive-domain`, with the outcome owner's yes. Nothing is ever deleted.
 7. **Also use the Claude desktop or web app?** Copy the preferences and project instructions in [docs/claude-desktop.md](docs/claude-desktop.md), so chats there follow the same rules.
 8. **Bringing in other agents?** The system owner follows [docs/connecting-other-agents.md](docs/connecting-other-agents.md).
@@ -104,7 +104,8 @@ Keep images, videos, PDFs and spreadsheets wherever the team already stores file
 
 ## Ground rules baked in
 
-- Two roles: the outcome owner moves cards and changes statuses; the system owner owns the rules, access, security and token usage.
+- Two roles: the outcome owner moves work to Ready and to Done, and is accountable for every Done; the system owner owns the rules, access, security and token usage. Team members move their own stories in between.
+- Agents change a status only when the person they work for says so, and only a move that person may make.
 - Every person and agent has its own login and only the access written for it, at one of three levels.
 - Agents ask the person they work for before deleting, publishing, sending, spending money or changing billing.
 - Secrets never go in the repo, the board or chat.
