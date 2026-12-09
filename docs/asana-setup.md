@@ -88,7 +88,7 @@ Asana won't let Claude Code do these, so setup lists them for you:
 
 ## Teammates
 
-Each teammate, in their own clone of the team's repo, sets up the connector from step 1 for themselves: their own MCP app in the Asana developer console, the same `claude mcp add` command with their own client ID, and their own sign-in through `/mcp`. Never share a client secret or a login. They don't need a personal access token, and they don't run `/setup`: the board is already built.
+Teammates don't need the repo. Each one connects Asana in the AI app they use, signed in with their own Asana login. In Claude Code, that means the connector from step 1 for themselves, in any folder: their own MCP app in the Asana developer console, the same `claude mcp add` command with their own client ID, and their own sign-in through `/mcp`. Never share a client secret or a login. They don't need a personal access token, and they don't run `/setup`: the board is already built. The system owner adds the team to the "Infrastructure - How we work" project as Commenter, so How we work and Access stay view-only (`docs/team-setup.md`, section 6).
 
 ## If something goes wrong
 

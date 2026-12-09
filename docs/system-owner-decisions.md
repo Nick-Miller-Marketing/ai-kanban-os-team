@@ -9,7 +9,7 @@ AI tools, plans and prices change every few months, so this repo doesn't recomme
 These are the same for every team, whatever tools you use:
 
 - One board: vision, domains with definitions of success, epics, stories, context.
-- One `AGENTS.md` with the rules every agent follows.
+- One How we work page on the board with the rules every agent follows, and one Access page; only the system owner edits them.
 - Two roles: an outcome owner and a system owner (`docs/roles.md`).
 - Work logged where it happens: dated notes on the story, signed by person and agent.
 - Lean pages: stories and context pages trimmed at about 2,500 words.
@@ -27,7 +27,7 @@ Write each answer down where the team can find it: a context page on the board u
 
 ### Agents and platforms
 
-- Which agents the team uses: Claude Code on each person's computer by default; anything else only once it's added under "Access" in `AGENTS.md`.
+- Which AI apps and agents the team uses: any app that can connect to the board with each person's own login, Claude Code for the system owner; each one only once it's on the board's Access page.
 - Which connectors each agent may use, at which access level.
 
 ### Models

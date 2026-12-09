@@ -2,7 +2,9 @@
 
 > AI Business OS (team), created by Nick Miller, [Nick Miller Marketing](https://nickmillermarketing.com).
 
-From nothing to a working board with everyone's agents running, without anyone on a call. The system owner follows this guide from the top. Teammates only need the second half of "6. Invite the team" ("Then each teammate").
+From nothing to a working board with everyone's agents running, without anyone on a call. The system owner follows this guide from the top. Teammates don't need it: they get a short welcome message (section 6) and work from the board.
+
+**How the team version works.** The board is where the team works. The repo is the system owner's workshop: only they (and any technical teammate they choose) ever have a copy. The rules for every agent on the board live on one board page, **How we work**, which only the system owner edits. Every story starts with a line pointing agents to it, so a teammate's agent, on any AI platform, finds the rules from nothing but a story link.
 
 Roles used below are explained in [roles.md](roles.md).
 
@@ -13,19 +15,18 @@ Have these in hand before anyone installs anything:
 - **A system owner.** Whoever owns the infrastructure and setup on the team. It could be the founder or someone else. They run everything in this guide.
 - **An outcome owner.** The person who owns what the team works on: they make work clear, they are the only one who moves stories to Ready and to Done, and they're accountable for every Done. Usually that's whoever is setting this up, so the system owner holds both roles. If it's someone else, `/setup` tells you which permissions to give them.
 - **The list of teammates**, with what each one works on.
-- **A board workspace** (Notion, Asana or ClickUp) that everyone is in. Asana needs the Advanced plan or above. On Notion, the board must sit somewhere the whole team can open it, such as a teamspace or a shared page, not your private pages.
-- **A GitHub account for each person.** Free ones are fine.
-- **Git on each computer**, and ideally the GitHub CLI (`gh`), to copy the repo. Macs offer to install git the first time you run `git` in Terminal; for Windows and for `gh`, see [git-scm.com](https://git-scm.com/downloads) and [cli.github.com](https://cli.github.com). Claude Code can walk you through it.
-- **A computer for each person.** Everyone works on their own machine, never a shared one or a shared login. That's both safer and simpler: each person's agents act with that person's own access.
+- **A board workspace** (Notion, Asana or ClickUp) that everyone is in, on a paid plan with a seat per person, so you can give people view-only access to single pages. Asana needs the Advanced plan or above. On Notion, the board must sit somewhere the whole team can open it, such as a teamspace or a shared page, not your private pages. When you duplicate the template, Notion asks where to add it: pick the teamspace (usually your workspace name with "HQ" at the end), not "Add to Private".
+- **For the system owner only:** a GitHub account (free is fine), git and ideally the GitHub CLI (`gh`) on their computer, and Claude Code installed there ([how to install it](https://code.claude.com/docs/en/quickstart)). Macs offer to install git the first time you run `git` in Terminal; for Windows and for `gh`, see [git-scm.com](https://git-scm.com/downloads) and [cli.github.com](https://cli.github.com). Use Claude Code on your own computer, not Claude Code on the web: a web session can't sign in to the team's board on its own.
+- **For each teammate:** an AI app on a business plan that can connect to the board tool with their own login (for example Claude, ChatGPT or Gemini with a Notion, Asana or ClickUp connector), on their own computer or phone. No GitHub, no git, no repo.
 
 ## 2. Choose the AI plans
 
-In most teams the business pays. The system owner decides which way to go; there are two common options:
+In most teams the business pays, and the system owner decides. The system works on any AI platform that can connect to the board, so pick what the team already uses or what suits it:
 
-- **A Claude Team plan** for the whole team: one bill, central admin, seats you add and remove. This makes the most sense in most cases.
-- **An individual Claude plan for each person** (for example Max), paid by the business. This can work out cheaper for some teams.
+- **The system owner** needs a plan that includes Claude Code, because the setup and the repo's skills run there.
+- **Teammates** need an AI app that can connect to the board with their own login. A business or team plan keeps work chats under the business's control and lets you remove a seat the day someone leaves. With Claude, that's a Claude Team plan or an individual plan per person (for example Max), paid by the business.
 
-Plans and prices change often, so check the current options on [claude.com/pricing](https://claude.com/pricing) before you decide, and make sure the plan you pick includes Claude Code. Then write down what you chose and why (see "5. Write down the team's choices").
+Plans and prices change often, so check the current options on the platform's pricing page (for Claude, [claude.com/pricing](https://claude.com/pricing)) before you decide, and check the plan includes connectors for your board tool. Then write down what you chose and why (see "5. Write down the team's choices").
 
 ## 3. Give the system owner full admin
 
@@ -33,14 +34,14 @@ The system owner needs admin access to everything the team's agents touch, so th
 
 - **The board:** workspace admin (or owner) in Notion, Asana or ClickUp.
 - **GitHub:** owner of the team's repo, or admin of the GitHub organisation it lives in.
-- **The AI plan:** admin of the Claude Team plan, or the person who manages billing for the individual plans.
+- **The AI plan:** admin of the team plan, or the person who manages billing for the individual plans.
 - **Connected tools:** admin on every tool the agents will connect to (team chat, email, ads accounts, anything else).
 
 ## 4. The system owner sets up
 
 1. Install Claude Code ([how to install it](https://code.claude.com/docs/en/quickstart)).
 2. Open Claude Code in an empty folder and paste the setup prompt from the README: [Set up with one prompt (system owner)](../README.md#set-up-with-one-prompt-system-owner). It makes the team's private copy of the repo and connects the board.
-3. Open a new Claude Code session in the new folder and type `/setup`. It treats you as the outcome owner unless you name someone else. If you do, have them with you if you can: the vision, the definitions of success and the first stories need their answers and their yes.
+3. Open a new Claude Code session in the new folder and type `/setup`. It treats you as the outcome owner unless you name someone else. If you do, have them with you if you can: the vision, the definitions of success, How we work and the first stories need their answers and their yes.
 
 `/setup` asks, one question at a time:
 
@@ -48,38 +49,54 @@ The system owner needs admin access to everything the team's agents touch, so th
 - which team chat you use;
 - the business, the vision, the domains and their definitions of success, a few facts per domain, a first epic and its stories.
 
-It then shows you the plan, including a starting **Access** list (one line per person: which tools, at which level), and builds nothing until you both say yes. It fills in the board, the domain folders and `AGENTS.md`, and commits the result.
+It then shows you the plan, including How we work with your names in it and a starting **Access** page (one line per person: which tools, at which level), and builds nothing until you both say yes. It fills in the board, adds How we work, Access and the "System feedback" story under Infrastructure, starts every story with the pointer line, creates the domain folders, fills in `AGENTS.md`, and offers to commit the result.
 
 Board-specific notes: [asana-setup.md](asana-setup.md), [clickup-setup.md](clickup-setup.md). On ClickUp, share the Vision and Context Docs with the workspace straight after setup.
 
 ## 5. Write down the team's choices
 
-On the board, add one context entry under the Infrastructure domain, "How our AI setup works": a context page on Notion, a record in the Context table on Asana, or a sub-page of the Context Doc on ClickUp. Write the plan you chose, who has which seat, which models the team uses, any token budgets, and the date of each decision. That's the page a new teammate reads first. What to decide: [system-owner-decisions.md](system-owner-decisions.md).
+On the board, add one context entry under the Infrastructure domain, "How our AI setup works": a context page on Notion, a record in the Context table on Asana, or a sub-page of the Context Doc on ClickUp. Write the plan you chose, who has which seat, which AI apps and models the team uses, any token budgets, and the date of each decision. What to decide: [system-owner-decisions.md](system-owner-decisions.md).
 
 ## 6. Invite the team
 
-The system owner, for each teammate:
+Teammates never get the repo. They get the board, their own AI app, and a welcome message.
 
-1. Adds them to the board workspace, with edit access to the board's stories, so they can move the ones they work on:
+**First, lock the team pages.** Make How we work and Access view-only for everyone except the system owner. Board permissions are what stop edits; the rule on the page only asks agents not to.
+
+- **Notion:** open each page, choose Share, and set the teamspace (or each teammate) to "Can view".
+- **ClickUp:** share each Doc with the workspace as view-only.
+- **Asana:** add the team to the "Infrastructure - How we work" project as Commenter.
+
+Then check it: ask a teammate (or use a second test account) to try to edit How we work. If they can, fix the permission before going on.
+
+**The system owner, for each teammate:**
+
+1. Adds them to the board workspace, with edit access to the board's stories, so they can add notes and move the ones they work on:
    - **Notion:** add them to the teamspace (or share the board page) with "Can edit".
    - **Asana:** add them to each domain's projects as Editor.
    - **ClickUp:** share the board's Space with them with Edit access.
-2. Adds them to the team's private repo on GitHub as a collaborator.
+2. Adds their line to the Access page. Use the "Add a teammate" prompt below; it also writes their welcome message.
 3. Gives them a seat on the AI plan (or confirms they have their own).
-4. Checks their line under "Access" in `AGENTS.md` is right. If they have no line yet, use the "Add a teammate" prompt below.
-5. If your GitHub plan supports it, protects main so changes only come in through pull requests that the system owner merges.
+4. Sends them the welcome message, with the link to a first story.
 
-**Who moves statuses.** None of the three tools can stop one person making one status move while allowing another. The agents hold the line instead (see "Statuses: who moves what" in `AGENTS.md`). A strict team can give teammates a lower board permission so only the outcome owner can change anything. The cost: each person's agent uses that person's login, so their agents can't move stories to Doing or Blocked either, and on Notion they can't add notes to story pages. Most teams shouldn't.
+**Then each teammate:**
 
-Then each teammate, on their own computer:
+1. Accepts the board invite.
+2. In the AI app they use for work, connects the board tool and signs in with **their own** account, never a shared one. In the Claude app, that's the Notion, Asana or ClickUp connector in its connector settings; other apps have their own connector or app settings. If the app already has a board connector signed in to another workspace, they check it can open the team's board link, and if not, sign it in to the team's workspace. Teammates who use Claude Code instead: the "Teammates" section of [asana-setup.md](asana-setup.md) or [clickup-setup.md](clickup-setup.md), or for Notion `claude mcp add --transport http notion https://mcp.notion.com/mcp` and a sign-in through `/mcp`, in any folder; they don't need the repo.
+3. Pastes the start prompt from the welcome message: "Work on this story: [link]". Their agent reads How we work, the story and their Access line, and tells them the next step. The other prompts are at the bottom of How we work.
 
-1. Installs Claude Code and signs in with their own account.
-2. Accepts the GitHub invite and clones the team's repo: `gh repo clone <owner>/<repo>`, or GitHub's Code button.
-3. Connects the board tool in that folder with **their own** login. For Notion: `claude mcp add --transport http notion https://mcp.notion.com/mcp`, then sign in through `/mcp`. For Asana or ClickUp: the "Teammates" section of its guide.
-4. Starts Claude Code in the folder and pastes the "First session" prompt below.
-5. Doesn't run `/setup`. The board is already built.
+**Who moves statuses.** None of the three tools can stop one person making one status move while allowing another. The agents hold the line instead (How we work, "Statuses: who moves what"). A strict team can give teammates a lower board permission so only the outcome owner can change anything. The cost: each person's agent uses that person's login, so their agents can't move stories to Doing or Blocked either, and on Notion they can't add notes to story pages. Most teams shouldn't.
 
-Teammates who also use the Claude desktop or web app set up their preferences from [claude-desktop.md](claude-desktop.md).
+**When someone leaves,** use the "Remove a teammate" prompt. There's no copy of the system on their computer: switching off their board access, their AI plan seat and their keys locks them out. Chat history stays with whoever holds their AI account, which is why a business plan is the safer choice.
+
+### Technical teammates
+
+A teammate who writes code may need the repo, for example to help build skills. That's the system owner's call, case by case. If they get it:
+
+1. Add them to the team's private repo on GitHub as a collaborator, and give them a "repo" entry on their Access line.
+2. They clone it (`gh repo clone <owner>/<repo>`) and work on branches; only the system owner merges.
+3. Protect main so changes only come in through pull requests that the system owner merges, if the GitHub plan allows it. On a private repo that needs a paid plan: GitHub Pro for a personal account, or GitHub Team for an organisation. The free plans can't protect main on a private repo. Without it, the team agrees that only the system owner merges.
+4. When they leave, remove their repo access the same day, along with everything else.
 
 ## 7. Connect team chat
 
@@ -89,55 +106,39 @@ Follow [team-comms.md](team-comms.md): one channel per domain (or one for everyt
 
 Do this once everyone has joined:
 
-- [ ] Each person's Claude Code can open the board and read a story.
-- [ ] Each person adds one test note to the first story, signed "YYYY-MM-DD - [Name] via Claude Code:".
-- [ ] One teammate runs `/end-session`; it offers a branch and pull request, and the system owner merges it.
-- [ ] The outcome owner moves one story to Ready. A teammate moves it to Doing, then adds a "Ready for review:" note and tags the outcome owner. Only the outcome owner moves it to Done.
-- [ ] Every person and agent has a line under "Access", and nobody shares a login or key.
+- [ ] Each teammate pastes "Work on this story: [link]" for the first story. Their agent reads How we work before anything else (ask it which rules it's following and who the outcome owner is), checks their Access line, and changes nothing until asked.
+- [ ] Each teammate's agent adds one test note to the first story, signed "YYYY-MM-DD - [Name] via [Agent]:".
+- [ ] A teammate tries to edit How we work and the Access page, by hand and by asking their agent, and can't.
+- [ ] The outcome owner moves one story to Ready. A teammate asks their agent to move it to Doing (it does), then to Done (it declines, checks each done-when item with them, and writes a "Ready for review:" note). Only the outcome owner moves it to Done.
+- [ ] A teammate adds a test note to the System feedback story, and the system owner sees it.
+- [ ] Every person and agent has a line on the Access page, and nobody shares a login or key.
+- [ ] Every AI app the team uses follows the pointer line. Agents on some platforms may skip a link inside a story; if one does, add a line to that person's custom instructions in their app: "Before working on any story on our board, read How we work: [link]."
 - [ ] "How our AI setup works" is on the board.
 
-## Agent prompts
+## Agent prompts (system owner)
 
-Copy-paste prompts for Claude Code. Each one goes in a new session in the team's repo folder. Replace the `[placeholders]` first.
+Copy-paste prompts for the system owner's Claude Code, each in a new session in the team's repo folder. Paste them as they are: Claude Code asks you for what it needs first, and each prompt ends by telling you what to do next. The prompts for teammates and the outcome owner are on the board, at the bottom of How we work.
 
-### First session (each teammate)
+### Add a teammate
 
 ```text
-I'm [Your name], joining the team. Read AGENTS.md and docs/roles.md, then tell me in a few lines: who the outcome owner and the system owner are, what my line under "Access" says I can do, and anything I'm missing to start (board connection, my Access line). Check you can open the board. Don't change anything. Then ask me which story to start on.
+Help me add a teammate. Read How we work and the Access page on our board first. Then interview me one question at a time: their name and what they work on, which AI app they'll use, and which tools their agents need beyond the board; for each tool, sort it into a level with the two questions under "Access" in AGENTS.md. Show me their new line for the Access page, and a short welcome message for them with our board link, the How we work link, how to connect their AI app to the board with their own login, and "Work on this story:" with a first story I pick. When I say yes, add the line to the Access page and log the change at the top of it. Then give me a checklist of what I still do myself: the board invite, their AI plan seat, sending the welcome message.
 ```
 
-### Add a teammate (system owner)
+### Remove a teammate
 
 ```text
-Add [Name] to the team. They work on [what they work on]. Interview me one question at a time: which tools their agents need and, for each, sort it into a level with the two questions under "Access" in AGENTS.md. Then show me the new lines for "Roles" and "Access". When I say yes, commit them on a branch and open a pull request. After that, give me a checklist of the invites I still have to send myself (board, GitHub repo, AI plan seat).
+A teammate is leaving the team today. First ask me who. Then show me their line on the Access page and any agent that works for them. When I say yes, remove those lines from the Access page and log the change at the top of it. Then give me a checklist of what I have to switch off myself today: board access, AI plan seat, every key or connector issued to them, and repo access if they had a clone. Delete nothing else on the board.
 ```
 
-### Remove a teammate (system owner)
+### Weekly mistakes and system feedback review
 
 ```text
-[Name] is leaving the team today. Show me their lines under "Roles" and "Access" in AGENTS.md, and any agent that works for them. When I say yes, remove those lines on a branch and open a pull request. Then give me a checklist of what I have to switch off myself today: board access, GitHub repo access, AI plan seat, and every key or connector issued to them. Delete nothing on the board.
+Read the System feedback story on our board, and list the stories changed in the last 7 days (filter by last edited date; don't search note text, because board search may only match titles). Read each one and pick out notes starting "Mistake:" from those days. List each mistake and each System feedback note: the story, what happened, and the change proposed, if any. Then suggest at most three changes to How we work, the Access page or AGENTS.md that would stop them, each as the old and new wording, and say which need the outcome owner's yes. Keep How we work under about 1,000 words. Change nothing until I say yes; then make the changes, log them at the top of the page, add a note on the System feedback story saying what changed, and tell me what to commit if a repo file changed.
 ```
 
-### Weekly mistakes review (system owner)
+### Token check
 
 ```text
-List the stories changed in the last [7] days (filter by last edited date; don't search note text, because board search may only match titles). Read each one and pick out notes starting "Mistake:" from those days. List each one: the story, what happened, and the rule change proposed, if any. Then suggest at most three changes to AGENTS.md that would stop the same mistakes, as a diff. Change nothing until I say yes; then commit on a branch and open a pull request.
-```
-
-### Weekly board review (outcome owner)
-
-```text
-Show me the board as it stands. First, stories still in Doing that have a "Ready for review:" note. Then any story moved to Ready or Done this week by someone other than me, where the board shows who moved it. Then stories in Doing and Blocked, with each one's current-state block in one line, and any new stories teammates proposed in their notes this week. Don't change anything. I'll tell you which stories to move and which proposals to accept.
-```
-
-### Can I mark this Done? (outcome owner)
-
-```text
-Check [story link] before I mark it Done. Read the story, its done-when, its epic and the newest notes, and open the real work it links to. List each done-when item as met or not met, with what you checked, and flag anything the epic needs that the story missed. Don't change the status: the call, and the responsibility for it, are mine.
-```
-
-### Token check (system owner)
-
-```text
-Look only at story and context pages changed in the last [30] days (filter by last edited date), plus the domain and epic pages. Don't read the rest of the board. Find the story and context pages over about 2,500 words, and any domain or epic page holding notes. List them with their length. Offer to trim each one, following "Keep story and context pages lean" in AGENTS.md, one page at a time, with my yes for each.
+Look only at story and context pages changed in the last 30 days (filter by last edited date), plus the domain and epic pages and How we work. Don't read the rest of the board. Find the story and context pages over about 2,500 words, any domain or epic page holding notes, and say whether How we work is over about 1,000 words. List them with their length. Offer to trim each story or context page following "Keep pages lean" in How we work, one page at a time, with my yes for each.
 ```

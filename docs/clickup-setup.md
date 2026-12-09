@@ -64,7 +64,7 @@ A few things that look odd but are on purpose:
 
 ## Teammates
 
-Each teammate, in their own clone of the team's repo, runs the same `claude mcp add` command from step 1, then signs in through `/mcp` with their own ClickUp login and picks the team's workspace. Never share a login. They don't run `/setup`: the board is already built.
+Teammates don't need the repo. Each one connects ClickUp in the AI app they use, signed in with their own ClickUp login, and picks the team's workspace. In Claude Code, that's the same `claude mcp add` command from step 1, in any folder, then a sign-in through `/mcp`. Never share a login. They don't run `/setup`: the board is already built. The system owner shares the How we work and Access Docs with the workspace as view-only (`docs/team-setup.md`, section 6).
 
 ## If something goes wrong
 
