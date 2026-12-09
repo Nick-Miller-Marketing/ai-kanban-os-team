@@ -3,7 +3,7 @@ name: end-session
 description: Close a working session. Summarise what was done, add dated notes to the stories worked on, check whether any docs need updating, and offer a commit. Use when the person you work for says "end session", "wrap up", "close out" or "we're done for today".
 ---
 
-> AI Business OS (team), created by Nick Miller, [Nick Miller Marketing](https://nickmillermarketing.com).
+> AI Kanban OS (team), created by Nick Miller, [Nick Miller Marketing](https://nickmillermarketing.com).
 
 # End session
 

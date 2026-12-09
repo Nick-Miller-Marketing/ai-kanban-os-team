@@ -1,8 +1,8 @@
 # Team chat
 
-> AI Business OS (team), created by Nick Miller, [Nick Miller Marketing](https://nickmillermarketing.com).
+> AI Kanban OS (team), created by Nick Miller, [Nick Miller Marketing](https://nickmillermarketing.com).
 
-Use whatever chat your team already uses: Slack, Microsoft Teams, Discord, or anything else. The AI Business OS doesn't need a particular one. It needs one rule.
+Use whatever chat your team already uses: Slack, Microsoft Teams, Discord, or anything else. The AI Kanban OS doesn't need a particular one. It needs one rule.
 
 ## The rule: if it isn't on the story, it didn't happen
 

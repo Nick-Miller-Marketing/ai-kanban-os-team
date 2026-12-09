@@ -1,6 +1,6 @@
 # Connecting other agents
 
-> AI Business OS (team), created by Nick Miller, [Nick Miller Marketing](https://nickmillermarketing.com).
+> AI Kanban OS (team), created by Nick Miller, [Nick Miller Marketing](https://nickmillermarketing.com).
 
 Teammates already work through their own AI apps, connected to the board. This page is for anything more: a bot, an automation, an agent in team chat, another coding agent. The board's How we work page is what lets them all work together: the board holds the work and the notes, and How we work holds the rules.
 

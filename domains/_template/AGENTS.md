@@ -1,6 +1,6 @@
 # [Domain name]
 
-> AI Business OS (team), created by Nick Miller, [Nick Miller Marketing](https://nickmillermarketing.com).
+> AI Kanban OS (team), created by Nick Miller, [Nick Miller Marketing](https://nickmillermarketing.com).
 
 Rules for this domain only. The top-level `AGENTS.md` still applies and wins if they clash.
 

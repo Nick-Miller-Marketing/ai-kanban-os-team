@@ -1,6 +1,6 @@
 # Team setup guide
 
-> AI Business OS (team), created by Nick Miller, [Nick Miller Marketing](https://nickmillermarketing.com).
+> AI Kanban OS (team), created by Nick Miller, [Nick Miller Marketing](https://nickmillermarketing.com).
 
 From nothing to a working board with everyone's agents running, without anyone on a call. The system owner follows this guide from the top. Teammates don't need it: they get a short welcome message (section 6) and work from the board.
 

@@ -1,6 +1,6 @@
 # Roles
 
-> AI Business OS (team), created by Nick Miller, [Nick Miller Marketing](https://nickmillermarketing.com).
+> AI Kanban OS (team), created by Nick Miller, [Nick Miller Marketing](https://nickmillermarketing.com).
 
 When one person runs a business with AI agents, that person decides everything: what to work on, and how the agents work. On a team, those two jobs split. Without a clear owner for each, cards move without anyone deciding, agents get access nobody remembers giving, and rules drift.
 

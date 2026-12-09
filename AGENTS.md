@@ -1,6 +1,6 @@
 # AGENTS.md
 
-> AI Business OS (team), created by Nick Miller, [Nick Miller Marketing](https://nickmillermarketing.com). MIT licence: keep this line and the copyright notice in LICENSE.
+> AI Kanban OS (team), created by Nick Miller, [Nick Miller Marketing](https://nickmillermarketing.com). MIT licence: keep this line and the copyright notice in LICENSE.
 
 The system owner's manual. This repo is the system owner's workshop: the setup skills, the domain folders, and the rules for working on the system itself. Teammates never need it. They work from the board, and the rules for every agent on the board live on one board page, **How we work**.
 
@@ -95,7 +95,7 @@ Moved to `domains/_archive/` by the archive-domain skill. One line each, with th
 - **Ask before creating files.** Confirm the name and location first.
 - **Keep it simple.** Start with the simplest thing that works. Don't refactor or "improve" what you weren't asked to change.
 - **Commits.** Never commit or push without the person's yes, and show what will be committed first. The system owner commits to main. Anyone else with a clone works on a branch and opens a pull request; only the system owner merges.
-- **Keep the team's copy private.** This repo holds the team's business details. Before any push, check the repo is private and not a fork (`gh repo view --json visibility,isFork`). If it's public, a fork, or still points at the public AI Business OS template, commit locally only and say why.
+- **Keep the team's copy private.** This repo holds the team's business details. Before any push, check the repo is private and not a fork (`gh repo view --json visibility,isFork`). If it's public, a fork, or still points at the public AI Kanban OS template, commit locally only and say why.
 - **Who can reach it.** The system owner decides who gets a clone, if anyone: usually nobody, sometimes a technical teammate. Whoever has one is on the Access page with the repo, and loses it the day they leave.
 
 ## Skills

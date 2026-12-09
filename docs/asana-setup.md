@@ -1,6 +1,6 @@
 # Setting up with Asana
 
-> AI Business OS (team), created by Nick Miller, [Nick Miller Marketing](https://nickmillermarketing.com).
+> AI Kanban OS (team), created by Nick Miller, [Nick Miller Marketing](https://nickmillermarketing.com).
 
 This guide is for teams that run their work in Asana. The system owner runs setup once: they answer questions, and Claude Code builds the whole board (goals, portfolios, projects, tasks and Context tables), with a few clicks by hand at the end. Then each teammate connects with their own login (see "Teammates" below).
 

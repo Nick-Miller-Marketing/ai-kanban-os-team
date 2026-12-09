@@ -1,9 +1,9 @@
 ---
 name: new-domain
-description: Add a new domain to the business OS - a new brand, product line, client, offer or area of work. Creates the domain on the board with its definition of success, creates the matching folder with its AGENTS.md and context.md, and gathers its context. Use when someone on the team says "add a domain", "new domain", "set up a new brand", "onboard a new client" or "start a new area".
+description: Add a new domain to the AI Kanban OS - a new brand, product line, client, offer or area of work. Creates the domain on the board with its definition of success, creates the matching folder with its AGENTS.md and context.md, and gathers its context. Use when someone on the team says "add a domain", "new domain", "set up a new brand", "onboard a new client" or "start a new area".
 ---
 
-> AI Business OS (team), created by Nick Miller, [Nick Miller Marketing](https://nickmillermarketing.com).
+> AI Kanban OS (team), created by Nick Miller, [Nick Miller Marketing](https://nickmillermarketing.com).
 
 # New domain
 

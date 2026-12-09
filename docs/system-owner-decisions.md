@@ -1,6 +1,6 @@
 # What the system owner decides
 
-> AI Business OS (team), created by Nick Miller, [Nick Miller Marketing](https://nickmillermarketing.com).
+> AI Kanban OS (team), created by Nick Miller, [Nick Miller Marketing](https://nickmillermarketing.com).
 
 AI tools, plans and prices change every few months, so this repo doesn't recommend any. It works like a kanban board: the method stays the same whatever tools you put on it.
 

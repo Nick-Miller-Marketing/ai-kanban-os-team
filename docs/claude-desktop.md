@@ -1,6 +1,6 @@
 # Using the Claude desktop or web app
 
-> AI Business OS (team), created by Nick Miller, [Nick Miller Marketing](https://nickmillermarketing.com).
+> AI Kanban OS (team), created by Nick Miller, [Nick Miller Marketing](https://nickmillermarketing.com).
 
 Most teammates work in an AI app, not in Claude Code. In the Claude desktop or web app, a teammate needs only two things: the board connector, signed in with their own account, and a story link. The pointer line at the top of every story sends Claude to How we work. The preferences below are a backup, so Claude reads How we work even when a chat doesn't start from a story. Other AI apps have a similar custom instructions box; the same text works there.
 

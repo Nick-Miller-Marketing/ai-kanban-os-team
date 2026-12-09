@@ -1,6 +1,6 @@
 # Setting up with ClickUp
 
-> AI Business OS (team), created by Nick Miller, [Nick Miller Marketing](https://nickmillermarketing.com).
+> AI Kanban OS (team), created by Nick Miller, [Nick Miller Marketing](https://nickmillermarketing.com).
 
 This guide is for teams that run their work in ClickUp. The system owner runs setup once: they answer questions, and Claude Code builds the whole board in one ClickUp Space (Folders, Lists, tasks and Docs). Then each teammate connects with their own login (see "Teammates" below).
 
