@@ -13,7 +13,7 @@ Roles used below are explained in [roles.md](roles.md).
 Have these in hand before anyone installs anything:
 
 - **A system owner.** Whoever owns the infrastructure and setup on the team. It could be the founder or someone else. They run everything in this guide.
-- **An outcome owner.** The person who owns what the team works on: they make work clear, they are the only one who moves stories to Ready and to Done, and they're accountable for every Done. Usually that's whoever is setting this up, so the system owner holds both roles. If it's someone else, `/setup` tells you which permissions to give them.
+- **An outcome owner.** The person who owns what the team works on: they own the epics, rank the stories in each, and are the only one who can cancel a story once it's in Ready. Nobody signs off on stories: agents move them when the written criteria on How we work are met. Usually that's whoever is setting this up, so the system owner holds both roles. If it's someone else, `/setup` tells you which permissions to give them.
 - **The list of teammates**, with what each one works on.
 - **A board workspace** (Notion, Asana or ClickUp) that everyone is in, on a paid plan with a seat per person, so you can give people view-only access to single pages. Asana needs the Advanced plan or above. On Notion, the board must sit somewhere the whole team can open it, such as a teamspace or a shared page, not your private pages. When you duplicate the template, Notion asks where to add it: pick the teamspace (usually your workspace name with "HQ" at the end), not "Add to Private".
 - **For the system owner only:** a GitHub account (free is fine), git and ideally the GitHub CLI (`gh`) on their computer, and Claude Code installed there ([how to install it](https://code.claude.com/docs/en/quickstart)). Macs offer to install git the first time you run `git` in Terminal; for Windows and for `gh`, see [git-scm.com](https://git-scm.com/downloads) and [cli.github.com](https://cli.github.com). Use Claude Code on your own computer, not Claude Code on the web: a web session can't sign in to the team's board on its own.
@@ -61,9 +61,9 @@ On the board, add one context entry under the Infrastructure domain, "How our AI
 
 Teammates never get the repo. They get the board, their own AI app, and a welcome message.
 
-**First, lock the team pages.** Make How we work and Access view-only for everyone except the system owner. Board permissions are what stop edits; the rule on the page only asks agents not to.
+**First, lock the team pages.** Make How we work and Access (and on Notion, the whole board apart from Stories and Context) view-only for everyone except the system owner. Board permissions are what stop edits; the rule on the page only asks agents not to.
 
-- **Notion:** open each page, choose Share, and set the teamspace (or each teammate) to "Can view".
+- **Notion:** on the board's front page, choose Share and set both the teamspace Members and "Everyone at [your workspace]" to "Can view". Click "Change and unlink" if Notion asks. Everything under it follows: Vision, Domains, Epics, How we work and Access. Then open Stories and Context and set the same two to "Can edit content", so each teammate's agent, signed in as them, can create stories, add notes and move cards, but nobody can delete the board or change its fields. Set every access group: a broader one ("Everyone at [your workspace]") can override a stricter one. If the outcome owner isn't you, give them "Can edit" on the front page.
 - **ClickUp:** share each Doc with the workspace as view-only.
 - **Asana:** add the team to the "Infrastructure - How we work" project as Commenter.
 
@@ -72,7 +72,7 @@ Then check it: ask a teammate (or use a second test account) to try to edit How 
 **The system owner, for each teammate:**
 
 1. Adds them to the board workspace, with edit access to the board's stories, so they can add notes and move the ones they work on:
-   - **Notion:** add them to the teamspace (or share the board page) with "Can edit".
+   - **Notion:** add them to the workspace as a Member (a paid seat, on Plus or above; most teams add people who are already members) and to the teamspace. The lock above already gives them the right access.
    - **Asana:** add them to each domain's projects as Editor.
    - **ClickUp:** share the board's Space with them with Edit access.
 2. Adds their line to the Access page. Use the "Add a teammate" prompt below; it also writes their welcome message.
@@ -85,7 +85,7 @@ Then check it: ask a teammate (or use a second test account) to try to edit How 
 2. In the AI app they use for work, connects the board tool and signs in with **their own** account, never a shared one. In the Claude app, that's the Notion, Asana or ClickUp connector in its connector settings; other apps have their own connector or app settings. If the app already has a board connector signed in to another workspace, they check it can open the team's board link, and if not, sign it in to the team's workspace. Teammates who use Claude Code instead: the "Teammates" section of [asana-setup.md](asana-setup.md) or [clickup-setup.md](clickup-setup.md), or for Notion `claude mcp add --transport http notion https://mcp.notion.com/mcp` and a sign-in through `/mcp`, in any folder; they don't need the repo.
 3. Pastes the start prompt from the welcome message: "Work on this story: [link]". Their agent reads How we work, the story and their Access line, and tells them the next step. The other prompts are at the bottom of How we work.
 
-**Who moves statuses.** None of the three tools can stop one person making one status move while allowing another. The agents hold the line instead (How we work, "Statuses: who moves what"). A strict team can give teammates a lower board permission so only the outcome owner can change anything. The cost: each person's agent uses that person's login, so their agents can't move stories to Doing or Blocked either, and on Notion they can't add notes to story pages. Most teams shouldn't.
+**Who moves statuses.** Nobody signs off. Agents move stories when the criteria on How we work are met, and people don't move cards by hand. None of the three tools can enforce that, because each agent uses its person's own login and needs to edit stories to work. So the agents hold the rule: every move gets an agent note listing the criteria checked, and a move without one is a mistake to flag. Work limits are per team: Ready 8 and In Progress 6 to start, adjusted as the team sees fit.
 
 **When someone leaves,** use the "Remove a teammate" prompt. There's no copy of the system on their computer: switching off their board access, their AI plan seat and their keys locks them out. Chat history stays with whoever holds their AI account, which is why a business plan is the safer choice.
 
@@ -109,7 +109,7 @@ Do this once everyone has joined:
 - [ ] Each teammate pastes "Work on this story: [link]" for the first story. Their agent reads How we work before anything else (ask it which rules it's following and who the outcome owner is), checks their Access line, and changes nothing until asked.
 - [ ] Each teammate's agent adds one test note to the first story, signed "YYYY-MM-DD - [Name] via [Agent]:".
 - [ ] A teammate tries to edit How we work and the Access page, by hand and by asking their agent, and can't.
-- [ ] The outcome owner moves one story to Ready. A teammate asks their agent to move it to Doing (it does), then to Done (it declines, checks each done-when item with them, and writes a "Ready for review:" note). Only the outcome owner moves it to Done.
+- [ ] A teammate asks their agent to add a story with no epic to To do (it does), then to move it to Ready (it declines and says what's missing). Once the story has an epic, a clear done-when and a reason it helps the epic, the agent moves it to Ready with a note listing the criteria it checked.
 - [ ] A teammate adds a test note to the System feedback story, and the system owner sees it.
 - [ ] Every person and agent has a line on the Access page, and nobody shares a login or key.
 - [ ] Every AI app the team uses follows the pointer line. Agents on some platforms may skip a link inside a story; if one does, add a line to that person's custom instructions in their app: "Before working on any story on our board, read How we work: [link]."

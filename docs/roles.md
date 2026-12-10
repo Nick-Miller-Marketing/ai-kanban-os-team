@@ -8,21 +8,19 @@ So every team names two roles. They are written at the top of the board's How we
 
 ## Outcome owner
 
-The person who owns **what** the team works on and what success looks like. For example the founder, a head of growth, a pod lead, an agency owner or a creative director. They make work clear: a story they move to Ready is one anyone can pick up and finish.
+The person who owns **what** the team works on and what success looks like. For example the founder, a head of growth, a pod lead, an agency owner or a creative director. They coach rather than sign off: they write epics clear enough that the team can break them into stories without waiting for them.
 
 They own:
 
 - **The vision** and each domain's **definition of success**. Only they change them.
-- **Priorities.** Accountable for which epics and stories matter now. How the team agrees on them together is up to the team.
-- **Both ends of the board.** They are the only one who moves a story to Ready (the work is clear) and to Done (the work meets its done-when). Team members move their own stories between Ready, Doing and Blocked. Epic and domain statuses are the outcome owner's too.
-- **Every Done.** Before moving a story to Done, they check it against its done-when and its epic, themselves or with an agent's help. If a story marked Done doesn't meet its done-when, that's on the outcome owner, not the team member and not the agent. That's why they make work clear before it goes to Ready.
-- **New domains, epics and stories.** Anyone can propose one. It gets created only after the outcome owner's yes to that specific one.
+- **The epics.** They create them, move them through their statuses, and rank the stories inside each one by the order of the cards in each column. New domains and epics need their yes.
+- **Priorities.** Accountable for which epics and stories matter now. A story that sits at the top of a column and isn't being worked on is their signal to step in.
+- **Canceling.** Only they can cancel or delete a story once it's in Ready. The agent records a one-line reason on it: "epic unclear", "priorities changed" or "other". Repeated cancels usually mean an epic wasn't clear enough.
+- **Coaching.** When a team member can't tell what an epic wants, they flag it with a "Coaching request:" note on the story and a one-line link on the epic. The outcome owner talks to them directly and makes the epic clearer if it needs it.
 
-Why one person holds both ends: the board is the team's single view of what's done and what's next. If work goes to Ready before it's clear, or to Done before it's checked, nobody can trust it. Holding both ends makes one person accountable for both.
+Nobody signs off on stories. Agents move a story to Ready when it has an epic, a clear done-when and a short reason it helps the epic, and to Done when every done-when item is met, with proof in the note. People don't move cards by hand. Sign-offs make one person a bottleneck; clear epics and written criteria let the team move without waiting.
 
-Team members flag finished work with a "Ready for review:" note on the story and a tag in team chat (see "Statuses: who moves what" on How we work). Some teams add a "Review" column before Done instead; teams that want one can add it themselves.
-
-The board tools can't stop one person making one status move while allowing another, so the line is held by the agents: a team member's agent declines a move to Ready or Done, checks the done-when with them instead, and writes the "Ready for review:" note. Everyone still sees and edits the board. A person can still drag a card by hand; the weekly board review catches that.
+The board tools can't stop a person dragging a card by hand, so the agents hold the rule: every move gets a short agent note listing the criteria checked, and a move without one is a mistake to flag.
 
 ## System owner
 
@@ -43,10 +41,10 @@ They own:
 
 Everyone else. They work from stories, with their own AI app and their own login, against the same board and the same How we work page. They don't work on the system itself.
 
-- They can read the board, work on stories, add dated notes, move the stories they work on from Ready to Doing and between Doing and Blocked, and propose stories. Problems with the setup go on the "System feedback" story. When a story's done-when looks met, they add a "Ready for review:" note and tag the outcome owner.
+- Through their agents, they add stories to To do at any time, get them to Ready when the criteria are met, work on them, add dated notes, and move them to Done when every done-when item is met. They propose new domains and epics to the outcome owner. Problems with the setup go on the "System feedback" story.
 - Their agents sign every note with the date, the person and the agent ("2026-03-14 - Sam via Claude Code:").
 - Their agents ask them before anything that can't be undone, and only if their "Access" line allows it.
-- Their agents change a status only when they say so, and only a move they may make.
+- Their agents move a story only when they ask and the criteria are met; otherwise the agent says what's missing.
 
 ## One person, two hats
 
@@ -57,9 +55,10 @@ Usually the person who sets the system up holds both roles; `/setup` assumes so 
 | Decision | Who says yes |
 | --- | --- |
 | Vision, definitions of success | Outcome owner |
-| New domain, epic or story | Outcome owner |
-| Story to Ready, story to Done, epic and domain statuses | Outcome owner |
-| Story from Ready to Doing, Doing to Blocked and back | The team member on it |
+| New domain or epic, epic and domain statuses | Outcome owner |
+| Canceling a story once it's in Ready | Outcome owner |
+| New story in To do | Anyone, through their agent |
+| Story moves (To do, Ready, In Progress, Blocked, Done) | Nobody signs off: the agent moves it when the criteria on How we work are met |
 | How we work | System owner, with the outcome owner |
 | The repo (`AGENTS.md`, skills) | System owner |
 | Who or what gets access, at which level | System owner |

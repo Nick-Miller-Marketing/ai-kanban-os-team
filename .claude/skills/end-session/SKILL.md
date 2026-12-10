@@ -30,7 +30,7 @@ If a story or context page you wrote to is now over about 2,500 words, trim it a
 Rules:
 
 - Notes go in the page body, never only in a comment, and only on stories and context pages, never on a domain or epic page.
-- Don't create a story or epic without the outcome owner's yes to that specific one; suggest it in step 5 instead. Change a status only when the person you work for says so, and only a move they may make (How we work, "Statuses: who moves what"). If a story's done-when looks met and the person you work for isn't the outcome owner, check each done-when item with them as met or not met, against the real work, before offering a "Ready for review:" note with that list. Don't move it to Done, and remind them to tag the outcome owner in team chat.
+- Anyone can add a story to To do. Don't create an epic or domain without the outcome owner's yes to that specific one; suggest it in step 5 instead. Move a status only when the person you work for asks and the criteria in How we work ("Statuses: who moves what") are met. If a story's done-when looks met, check each item against the real work: if every one is met, move it to Done with a note listing each item and its proof (a link, a number or a file); if not, say what's left and leave it where it is.
 - If work this session doesn't match any story, list it in step 5 as a question.
 - If the board connector fails, reconnect it or tell the person you work for. Don't skip the notes.
 
@@ -60,7 +60,7 @@ Print:
 Done: [2-3 lines]
 Next: [the next useful step, from the board]
 Board: [which stories and pages got notes, or "Nothing"]
-Questions: [stories ready for review or new stories for the outcome owner, rule changes for the system owner, unmatched work, or "None"]
+Questions: [new epics or coaching requests for the outcome owner, rule changes for the system owner, unmatched work, or "None"]
 Mistakes: [Mistake notes and System feedback notes added, or "None"]
 Blockers: [open issues, or "None"]
 ```

@@ -29,7 +29,7 @@ Use the board tool's connector, not the browser.
 
 ### ClickUp layout
 
-- **Statuses:** the Space uses to do, ready, doing, blocked, done. Show the change as a dry run in step 3, and make it only after the yes. Rename the existing statuses rather than removing them. ClickUp saves status names in lower case and shows them capitalised.
+- **Statuses:** the Space uses to do, ready, in progress, blocked, done. Show the change as a dry run in step 3, and make it only after the yes. Rename the existing statuses rather than removing them. ClickUp saves status names in lower case and shows them capitalised.
 - **Vision:** a Doc called "Vision" at Space level, pinned to the sidebar.
 - **Domain:** a Folder, Infrastructure included. Folders can't hold a description, so each domain gets a Doc "<Domain> - Context" in its Folder. The main page holds a "Definition of success" heading with the definition, then a "Context" heading with one line: "One sub-page per fact, under about 300 words, named 'Topic - Fact'." Each fact is a sub-page.
 - **Epic:** a List in its domain's Folder, with its definition of done in the List description under "Done when".
@@ -42,8 +42,8 @@ Use the board tool's connector, not the browser.
 - **Vision:** a goal named "Vision: <one line>", with the full vision text in its description. Asana won't create a goal without a time period: ask the owner which one to use. An estimate is fine, and a long one is fine; they change it by hand later. The "Our mission" box on Asana's strategy map can't be read or written by the connector or the API, so it isn't used. The owner may paste the vision there by hand, but the Vision goal is the copy agents read.
 - **Domain:** a portfolio named after the domain, inside a top-level portfolio "Domains" that lists every domain. Create every portfolio public to the workspace, so the whole team can find the domains.
 - **Definition of success:** a goal named "<Domain>: <definition of success>", a sub-goal of the Vision goal, with the domain's portfolio linked to it as supporting work. Same time-period question as the Vision goal. Create the Vision goal and every domain goal as workspace-level (company) goals, so everyone can see the definition of success.
-- **Epic:** a project named "<Domain> - <Epic>" in its domain's portfolio, board view, sections To do, Ready, Doing, Blocked, Done, with its definition of done in the project description under "Done when". Every project starts with its domain name, so it sorts next to its domain. Create it with privacy "private to team" (the team from step 1.5). After creating it, read it back and fix what Asana gets wrong (seen 2026-12-07):
-  - Asana adds an empty "Untitled section" and can put the columns out of order. Check the sections read To do, Ready, Doing, Blocked, Done; reorder them with the API (`POST /projects/<project>/sections/insert`) and delete the empty "Untitled section" (check it has no tasks first).
+- **Epic:** a project named "<Domain> - <Epic>" in its domain's portfolio, board view, sections To do, Ready, In Progress, Blocked, Done, with its definition of done in the project description under "Done when". Every project starts with its domain name, so it sorts next to its domain. Create it with privacy "private to team" (the team from step 1.5). After creating it, read it back and fix what Asana gets wrong (seen 2026-12-07):
+  - Asana adds an empty "Untitled section" and can put the columns out of order. Check the sections read To do, Ready, In Progress, Blocked, Done; reorder them with the API (`POST /projects/<project>/sections/insert`) and delete the empty "Untitled section" (check it has no tasks first).
   - The privacy setting can stay "private" even when you ask for "private to team". If it reads "private", add it to the owner's by-hand list: open the project, choose Share, and give the team access.
 - **Story:** a task in its epic's To do section. Its description starts with the pointer line, then the current-state block and the done-when. Check the stories read back in the planned order; if not, move them with `POST /sections/<section>/addTask` and `insert_after`.
 - **Context:** a table "<Domain> - Context" (Knowledge > Tables) with a text field "Detail" and a Status field (Current, Archived). Create the two fields with the first table, then add those same fields to every other table; don't create new ones per table. One record per fact, under about 300 words, named "Topic - Fact" (for example "Customers - Who they are"); a topic is the group of records that share its name, so only records have a length limit. When a record passes 300 words, split it. When a fact goes out of date, set it to Archived rather than deleting it; agents can still read archived records. Big source documents go on their record as an attachment or a link, next to a short summary.
@@ -54,27 +54,27 @@ Use the board tool's connector, not the browser.
 
 ### Team pages
 
-Every board gets three team pages under the Infrastructure domain, plus the pointer line on every story. Their starting text is in the appendix at the end of this skill; fill in its `[brackets]` from the interview. After setup, the board copies are the only live ones: never keep a copy of How we work or Access in the repo.
+Every board gets three team pages, plus the pointer line on every story. Their starting text is in the appendix at the end of this skill; fill in its `[brackets]` from the interview. After setup, the board copies are the only live ones: never keep a copy of How we work or Access in the repo.
 
 - **How we work:** the rules for every agent on the board, on any platform. Only the system owner edits it; the team gets view-only access.
 - **Access:** one line per person and per agent, the three levels, and the rules for logins and keys. Only the system owner edits it; the team gets view-only access.
-- **System feedback:** a standing story in an Infrastructure epic "System upkeep" (done-when: "Standing epic: stays open while the team uses the system"). Status Doing, never Done. Everyone adds notes to it, so it stays editable like any story.
+- **System feedback:** a standing story in an Infrastructure epic "System upkeep" (done-when: "Standing epic: stays open while the team uses the system"). Status In Progress, never Done. Everyone adds notes to it, so it stays editable like any story.
 - **Pointer line:** the first line of every story, System feedback included: "Agents: before doing anything on this story, read How we work and follow it", with "How we work" linked to the page.
 
 Where they go:
 
-- **Notion:** How we work and Access are pages under the Infrastructure domain page, next to its context. If the Stories database has a default template, add the pointer line as its first line too. The epic and the story are rows in Epics and Stories, like any other.
+- **Notion:** How we work and Access are pages on the board's front page, next to Vision, Domains, Epics, Stories and Context (each of those is its own full page). The Infrastructure domain page links to them. If the Stories database has a default template, add the pointer line as its first line too. The epic and the story are rows in Epics and Stories, like any other.
 - **ClickUp:** How we work and Access are Docs in the Infrastructure Folder, like the Context Docs, each with one named page. The System upkeep epic is a List in that Folder, and System feedback a task in it. If the Space has a task template, add the pointer line as the first line of its description.
 - **Asana:** a project "Infrastructure - How we work" in the Infrastructure portfolio, holding two tasks, "How we work" and "Access", with the text in each task's description. The team is added to it as commenters, so only the system owner can edit. The System upkeep epic is a normal project "Infrastructure - System upkeep" with the System feedback task. If the team uses a task template, add the pointer line as the first line of its description.
-- **By hand, after setup:** the connectors can't set page permissions reliably, so the system owner makes How we work and Access view-only for the team: Notion, "Can view" for the team on both pages; ClickUp, share each Doc with the workspace as view-only; Asana, add the team to "Infrastructure - How we work" as Commenter. Add this to the owner's by-hand list.
+- **By hand, after setup:** the connectors can't set page permissions reliably, so the system owner makes How we work and Access view-only for the team: Notion, the front page set to "Can view" for the team (teamspace Members and "Everyone at" the workspace), then Stories and Context set to "Can edit content", so How we work, Access, Vision, Domains and Epics are view-only and teammates' agents, signed in as them, can still create stories, add notes and move cards (people don't move cards by hand; the agents hold that rule); ClickUp, share each Doc with the workspace as view-only; Asana, add the team to "Infrastructure - How we work" as Commenter. Add this to the owner's by-hand list.
 
 ## 2. Interview
 
 Ask these in order, one at a time. Write down the owner's answers in their own words.
 
-1. **Roles.** Ask their name. Tell them they're the system owner, since they're running setup, and that they're also the outcome owner unless they say otherwise. The outcome owner makes work clear, is the only one who moves stories to Ready and to Done, and is accountable for every Done. Team members move their own stories between Ready, Doing and Blocked. Don't ask who it is; ask them to confirm in one line: "If that's you, leave it as is. If it's someone else, tell me who." If it's someone else, write down their name and tell the owner what that person needs:
-   - on the board: edit access to the vision page, every domain page, and every epic and story, including statuses (in Notion, "Can edit" on the board page; in Asana, editor on the portfolios, goals and projects; in ClickUp, edit access to the Space), and view-only on How we work and Access, like everyone but the system owner;
-   - a line on the Access page: the board at Level 2, plus "moves stories to Ready and to Done, changes epic and domain statuses, and creates domains, epics and stories with their own yes";
+1. **Roles.** Ask their name. Tell them they're the system owner, since they're running setup, and that they're also the outcome owner unless they say otherwise. The outcome owner owns the epics: they create them, rank the stories in each, and are the only one who can cancel a story once it's in Ready. Nobody signs off on stories: agents move them when the written criteria are met. Don't ask who it is; ask them to confirm in one line: "If that's you, leave it as is. If it's someone else, tell me who." If it's someone else, write down their name and tell the owner what that person needs:
+   - on the board: edit access to the vision page, every domain page, and every epic and story (in Notion, "Can edit" on the board page; in Asana, editor on the portfolios, goals and projects; in ClickUp, edit access to the Space), and view-only on How we work and Access, like everyone but the system owner;
+   - a line on the Access page: the board at Level 2, plus "creates epics and changes epic and domain statuses, cancels Ready stories, and creates domains and epics with their own yes";
    - their answers and their yes on the vision, definitions of success, first epic and stories (see the note at the top of this skill).
    Keep it light; don't go into Kanban or scrum role definitions. If they want more, point them to `docs/roles.md`.
 2. **The team.** Everyone else who will work from the board: name, and what they work on in one line. Then, for each person, which tools their agents will use beyond the board (skipping is fine; the system owner adds them later). Tell them teammates don't get this repo: they connect their own AI app to the board.
@@ -100,7 +100,7 @@ Show, in a short list:
 - each domain's context, and whether it goes on the domain page or in Context database pages
 - the first epic, with its domain, definition of done and status "Planned", and its stories, each with its epic, domain and done-when, status "To do", each starting with the pointer line
 - the team pages (see "Team pages"): How we work with the names filled in, where it goes, and that the team gets view-only; the System upkeep epic and the System feedback story
-- the Access page with a starting list, sorted with the two questions under "Access" in `AGENTS.md`: each person - the board tool: Level 2 (read, add notes and drafts, move their own stories from Ready to Doing and between Doing and Blocked); the outcome owner's line adds moving stories to Ready and to Done, and epic and domain statuses; the system owner - the board tool and this repo: Level 3 (admin). Put what each person works on in brackets after their name. Add any other tools from the interview at the level the two questions give, and ask the system owner to confirm each line
+- the Access page with a starting list, sorted with the two questions under "Access" in `AGENTS.md`: each person - the board tool: Level 2 (read, add stories, notes and drafts, move stories when the criteria on How we work are met); the outcome owner's line adds epics, epic and domain statuses, and canceling Ready stories; the system owner - the board tool and this repo: Level 3 (admin). Put what each person works on in brackets after their name. Add any other tools from the interview at the level the two questions give, and ask the system owner to confirm each line
 - one folder per domain: `domains/<folder-name>/` with `AGENTS.md`, `CLAUDE.md` and `context.md`
 - the placeholders to fill in the top-level `AGENTS.md` ("Who this is for", including the links to the team pages)
 - what happens to the sample: kept, or deleted (deleting needs this yes)
@@ -122,7 +122,7 @@ Create nothing until both yeses are in: the outcome owner's yes on the vision, d
    - Infrastructure already exists. Under its "Definition of success" heading, put the owner's version if they changed it; if they kept it, remove only the "(Suggested. Change it to fit you.)" note. Then add "Set up with [outcome owner]'s yes, YYYY-MM-DD" at the end of the page.
    - Add a row for each other domain, Status "Active", with its definition of success and its context under those headings, and "Created with [outcome owner]'s yes, YYYY-MM-DD".
 3. **Context database:** if they want it, add one page per domain with Status "Current", linked to its domain, holding the context answers that don't fit on the domain page, and link to it from the domain page. If they don't want it, leave it empty and tell them they can delete it themselves; nothing else depends on it. Never delete it for them.
-4. **Team pages:** under the Infrastructure domain page, create How we work, then Access, from the appendix, with every `[bracket]` filled in except links you don't have yet. If the board already has them (a newer template), fill them in instead of creating new ones. Add the System upkeep epic (Infrastructure, Status "Active" if the epic statuses allow it, otherwise "Planned") and the System feedback story (Status "Doing"). Then put the real links into How we work ([Access page], [System feedback]) and into the System feedback story's pointer line.
+4. **Team pages:** on Notion, on the board's front page (elsewhere, under the Infrastructure domain), create How we work, then Access, from the appendix, with every `[bracket]` filled in except links you don't have yet. If the board already has them (a newer template), fill them in instead of creating new ones. Add the System upkeep epic (Infrastructure, Status "Active" if the epic statuses allow it, otherwise "Planned") and the System feedback story (Status "In Progress"). Then put the real links into How we work ([Access page], [System feedback]) and into the System feedback story's pointer line.
 5. **Epic and stories:** follow the layout of the sample epic and stories. Add the epic (linked to its domain, Status "Planned", its definition of done under a "Done when" heading) and its stories (linked to the epic and the domain, Status "To do", done-when in the page body). Start each story with the pointer line, linked to How we work, then a short current-state block: not started, next step, no blockers. Write "Created with [outcome owner]'s yes, YYYY-MM-DD" in each.
 6. **Sample:** delete the sample domain, epic and stories only if the owner said yes to that in step 3.
 7. **Folders:** for each domain, Infrastructure included, copy `domains/_template/` to `domains/<folder-name>/`. Fill in its `AGENTS.md` (domain name, link to the domain's page, and the context link: the domain's Context page, or the domain page itself if they don't use the Context database) and `context.md` (the same context link, and the files location from the interview, or "None yet." if they skipped it). Under "Rules for this domain", add any rule the owner gave for that domain (for example from its off-limits answer). If there are none, write "None yet." under the heading instead of leaving it empty. In `context.md`, replace the example note with "YYYY-MM-DD Set up with the setup skill." Leave its `CLAUDE.md` as it is.
@@ -132,7 +132,7 @@ If a step fails, stop, say what was and wasn't created, and don't retry anything
 
 ## 5. Check
 
-Open the board and confirm: the Vision page is filled in, every domain has a definition of success, How we work and Access are under Infrastructure with no `[bracket]` left except ones the owner chose to skip, the System feedback story and every new story start with the pointer line and its link opens How we work, the epic and stories link to the right domain and epic, and the stories show on the board under To do. Read How we work back through the connector as markdown and check it comes back whole and readable. For ClickUp: the Vision Doc, the How we work and Access Docs, each Context Doc with a definition of success, the epic List and the story tasks under "to do" are all there. For Asana: the Vision goal with the domain goals under it, each domain portfolio inside Domains and linked to its goal, the two Infrastructure projects, each Context table with its records, the epic project in its domain's portfolio and the story tasks under To do. Check the project's sections and story order, and its privacy. Then remind the owner to star the Domains portfolio, the Vision goal and the Context tables, and, if the project still reads "private", to share it with the team. Confirm every folder exists and no `[placeholder]` is left in the top-level `AGENTS.md` or the new domain folders, except ones the owner chose to skip. Report anything that doesn't match.
+Open the board and confirm: the Vision page is filled in, every domain has a definition of success, How we work and Access are in place (on Notion, on the front page) with no `[bracket]` left except ones the owner chose to skip, the System feedback story and every new story start with the pointer line and its link opens How we work, the epic and stories link to the right domain and epic, and the stories show on the board under To do. Read How we work back through the connector as markdown and check it comes back whole and readable. For ClickUp: the Vision Doc, the How we work and Access Docs, each Context Doc with a definition of success, the epic List and the story tasks under "to do" are all there. For Asana: the Vision goal with the domain goals under it, each domain portfolio inside Domains and linked to its goal, the two Infrastructure projects, each Context table with its records, the epic project in its domain's portfolio and the story tasks under To do. Check the project's sections and story order, and its privacy. Then remind the owner to star the Domains portfolio, the Vision goal and the Context tables, and, if the project still reads "private", to share it with the team. Confirm every folder exists and no `[placeholder]` is left in the top-level `AGENTS.md` or the new domain folders, except ones the owner chose to skip. Report anything that doesn't match.
 
 ## 6. Report and close
 
@@ -140,8 +140,8 @@ Open the board and confirm: the Vision page is filled in, every domain has a def
 2. Suggest the next step: the first story, as a clickable link to its page, to start work on, then close the session with `end-session`.
 3. Offer to commit the new folders and `AGENTS.md` (show the files first; commit only with the owner's yes). The system owner commits to main. If the folder isn't a git repo (for example it came from a ZIP), skip this and say so. Before any push, follow "Keep the team's copy private" in `AGENTS.md`.
 4. **Invite the team.** Tell the system owner what to do next, as a short checklist (inviting people sends them emails, so do it only with their yes, or let them click it themselves). Point to section 6 of `docs/team-setup.md` for the details:
-   - Make How we work and Access view-only for the team (see "Team pages", by hand).
-   - Add each teammate to the board workspace, with edit access to the board's stories so they can add notes and move the ones they work on.
+   - Lock the board for the team (see "Team pages", by hand): on Notion, the front page view-only and Stories and Context "Can edit content".
+   - Add each teammate to the board workspace, with edit access to the board's stories and context so their agents can work.
    - Give each teammate a seat on the team's AI plan, or confirm they have their own, in an AI app that can connect to the board.
    - Send each teammate the message in section 6 of `docs/team-setup.md`: the board link, how to connect their AI app with their own login, and the start prompt. They don't get this repo and don't run `/setup`.
    - Add "How our AI setup works" under Infrastructure: the plan, seats, models and token budgets (`docs/system-owner-decisions.md`).
@@ -160,7 +160,7 @@ Only the system owner edits this page, together with the outcome owner. Changes,
 
 ## Who's who
 
-Outcome owner: [Name]. Owns what the team works on: the vision, each domain's definition of success, and priorities. They're the only one who moves stories to Ready and to Done, and they say yes to new domains, epics and stories.
+Outcome owner: [Name]. Owns what the team works on: the vision, each domain's definition of success, and priorities. They create epics and move them through their statuses, rank the stories inside each epic, and are the only one who can cancel or delete a story once it's in Ready. They say yes to new domains.
 
 System owner: [Name]. Owns how the agents work: this page, the [Access page], connections and the AI setup. They change it together with the outcome owner.
 
@@ -171,6 +171,8 @@ Everyone else is on the [Access page]. "The person you work for" means the perso
 Read the story to its newest note, plus its done-when and its epic. Read the domain's context pages before you plan, write or advise.
 
 Check the person's line on the [Access page]. If they have no line for a tool, don't use that tool for them. Ask the system owner to add it.
+
+If the story has no epic, or you can't tell what its epic wants, say so before you start. See "Unclear epic? Ask for coaching" below.
 
 ## Ask first
 
@@ -184,13 +186,15 @@ Don't invent facts. Use only facts you were given or can point to. If one is mis
 
 Sign every note. Start with YYYY-MM-DD - [Person] via [Agent]:, for example "2026-03-14 - Sam via ChatGPT:".
 
-Notes go only on stories and context pages, in the page body, never in comments. Domain and epic pages hold no notes.
+Notes go only on stories and context pages, in the page body, never in comments. Domain and epic pages hold no notes. The one exception is a one-line coaching link on an epic (see below).
 
 After work that moves something forward, add a note straight away: what was done, what's left, and links.
 
 Decisions get recorded in the same turn. Add one dated line to the story it belongs to, with the decider's name and exact words.
 
-New domains, epics and stories need the outcome owner's yes. Anyone can propose one (title, domain, epic, done-when). Create it only after the outcome owner says yes to that specific one, and write "Created with [outcome owner]'s yes, [date]" in it.
+New domains and epics need the outcome owner's yes. Anyone can propose one (title, domain, done-when). Create it only after the outcome owner says yes to that specific one, and write "Created with [outcome owner]'s yes, [date]" in it.
+
+Anyone can ask their agent to add a story to To do at any time. The agent creates it, not the person. It needs no epic or done-when yet.
 
 Start every new story with the pointer line: "Agents: before doing anything on this story, read How we work and follow it", with "How we work" linked to this page.
 
@@ -200,17 +204,35 @@ Check before you say something isn't done. Open the story and the real work firs
 
 ## Statuses: who moves what
 
-- To do to Ready: outcome owner only.
-- Ready to Doing: any team member who picks the story up. Put their name in the current-state block.
-- Doing to Blocked, and back: the person on it, with a note saying what's blocking.
-- Doing to Done: outcome owner only, after checking the done-when.
+The columns are To do, Ready, In Progress, Blocked and Done. Agents move stories, and only when the criteria below are met. People don't move cards by hand, and nobody signs off on a move.
+
+- To do to Ready: the agent moves it only if the story has an epic, a clear definition of done with checkable done-when items, and a brief reason it helps the epic. Not if Ready is at its limit.
+- Ready to In Progress: when the person says they're picking it up. Put their name in the current-state block. Not if In Progress is at its limit. A slot frees up only when another story reaches Done.
+- In Progress to Blocked, and back: when the person says it's blocked, with a note saying what's blocking. A blocked story still counts against the In Progress limit.
+- In Progress to Done: the agent moves it only when every done-when item is met, with proof in the note (a link, a number or a file).
 - Epics and domains: outcome owner only.
+- Canceling or deleting a story once it's in Ready: outcome owner only. The agent adds one line on the story with the reason: "epic unclear", "priorities changed" or "other".
 
-Only move a status when the person you work for tells you to, and only if it's a move they're allowed to make.
+Work limits are per team. Starting defaults: Ready 8, In Progress 6. Each team adjusts them as it sees fit. Don't drop below these unless the team chooses to. If both are full, nothing moves from To do to Ready: tell the team to finish stories first.
 
-Asked to move a story to Done for someone who isn't the outcome owner? Say only the outcome owner can, then go through each done-when item with them as met or not met. If all are met, add a note starting "Ready for review:" listing each item and what was checked, and remind them to tag the outcome owner in team chat. The story stays in Doing.
+Only move a status in a session, when the person you work for asks, and only if the criteria are met. Every move gets a short note: which criteria you checked and where the proof is.
 
-Asked to move a story to Ready? Say only the outcome owner can, and offer to write the story up as a proposal for them.
+Asked to make a move that doesn't meet the criteria? Say exactly what's missing, and offer to help fill it in. Don't move it.
+
+## Unclear epic? Ask for coaching
+
+If you or the person can't tell what an epic wants, or its done-when isn't clear, even for a story still in To do, flag it:
+
+- On the story, add a dated note starting "Coaching request:" with what isn't clear, in the person's own words if possible.
+- On the epic, add one line only: "Coaching request:" with a link to that story. Nothing else goes on the epic.
+
+The outcome owner can ask their agent "What's this coaching request?". The agent reads the story note and the epic and gives the outcome owner the context. The outcome owner then talks to the team member directly, to find out whether the epic was unclear or the person just needed help understanding it. When it's cleared up, add a note starting "Coaching request resolved:" on the story and take the line off the epic.
+
+## Agent connections
+
+Each teammate's agent connects to the board with that teammate's own login, never a shared one, so every note and move shows who made it. Teammates can edit stories and context pages so their agents can work; everything else is view-only. The board permissions don't stop a person moving a card by hand. The rules on this page do: only agents move stories, and only when the criteria are met. A move with no agent note showing the criteria checked is a mistake, so flag it.
+
+This works the same in Notion, Asana and ClickUp: the rules on this page are what protect the board.
 
 ## Team chat
 
@@ -235,9 +257,10 @@ Check the archive pages before you say something can't be found.
 ## Prompts (copy into any AI app connected to the board)
 
 - Start: "Work on this story: [link]". Your agent reads this page and the story, checks your Access line, and tells you the next step.
-- Wrap up: "Wrap up this session". It adds the notes, flags any mistakes, adds "Ready for review:" if the done-when is met, and tells you what's left.
-- Outcome owner, weekly: "Show me the board". It shows stories waiting for review, what's in Doing and Blocked, and new proposals, and changes nothing.
-- Outcome owner, before Done: "Can I mark this Done? [link]". It checks every done-when item against the real work.
+- Wrap up: "Wrap up this session". It adds the notes, flags any mistakes, checks the done-when and moves the story to Done if every item is met, and tells you what's left.
+- Outcome owner, weekly: "Show me the board". It shows what's in Ready, In Progress and Blocked, open coaching requests and cancel reasons, and changes nothing.
+- Anyone, before Done: "Can this move to Done? [link]". It checks every done-when item against the real work and moves the story if all are met.
+- Outcome owner: "What's this coaching request? [link]". It reads the story note and the epic and gives you the context.
 ```
 
 ### Access
@@ -260,6 +283,7 @@ One line per person and one per agent: who - tool: level (limits).
 
 ## Rules
 
+- Board access. Teammates can edit stories and context pages and only view everything else. Their agents use the teammate's own login. People don't move cards by hand; agents do, under the rules on How we work.
 - Own logins and keys. Every person and every agent signs in with its own login or key, never a shared one. Then the system owner can switch one off without breaking the others, and the tool's own history shows who did what.
 - Never share a key. A key is for the person or agent it was issued to. Never pass it on, and never paste it into chat, the board or a document.
 - When someone leaves, the system owner removes their line, their board access, their AI plan seat and every key issued to them, the same day.

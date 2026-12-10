@@ -11,9 +11,9 @@ Created by Nick Miller, [Nick Miller Marketing](https://nickmillermarketing.com)
 ## How it works
 
 - **The board** (Notion, Asana or ClickUp) holds the team's vision, its domains with their definitions of success, and the epics and stories under them. Every story keeps its own dated notes, signed by person and agent, so anyone can pick it up cold. The board is where the team works, and where most of the context lives.
-- **How we work** is one short page on the board, under Infrastructure: who's who, what agents ask first, how they write to the board, who moves which status, mistakes, and lean pages. Only the system owner edits it; everyone else can read it. Next to it, the **Access** page says which person and agent can use which tool.
+- **How we work** is one short page on the board, linked from its front page: who's who, what agents ask first, how they write to the board, how stories move, mistakes, and lean pages. Only the system owner edits it; everyone else can read it. Next to it, the **Access** page says which person and agent can use which tool.
 - **The pointer line.** Every story starts with "Agents: before doing anything on this story, read How we work and follow it". So a teammate only has to give their agent a story link, on any AI platform that connects to the board.
-- **Two roles.** The **outcome owner** owns the board and the outcomes: the vision, priorities, and the only one who moves work to Ready and to Done. The **system owner** owns how the agents work: How we work, access, security and token usage. One person can hold both. See [docs/roles.md](docs/roles.md).
+- **Two roles.** The **outcome owner** owns the outcomes: the vision, the epics and their priorities, and coaching the team when an epic isn't clear. Nobody signs off on stories: agents move them when the written criteria are met. The **system owner** owns how the agents work: How we work, access, security and token usage. One person can hold both. See [docs/roles.md](docs/roles.md).
 - **This repo** is the system owner's workshop: the setup, the skills and the domain folders. It stays private, and teammates never need a copy. Problems with the setup go on the board's "System feedback" story, and the system owner fixes them here or on How we work.
 
 ```
@@ -95,7 +95,7 @@ You don't need this repo. Your system owner sends you a welcome message with the
 1. **Work from stories.** In your AI app, say "Work on this story:" followed by the story link.
 2. **Wrap up every session.** Say "Wrap up this session". It adds signed notes to the stories you worked on, flags any mistakes, and tells you what's left. In Claude Code, `/end-session` does the same.
 3. **Talk in team chat, record on the story.** If it isn't on the story, it didn't happen ([docs/team-comms.md](docs/team-comms.md)).
-4. **Move your own stories, suggest the rest.** Move stories you work on from Ready to Doing, and to Blocked and back. When one is finished, add a "Ready for review:" note and tag the outcome owner, who checks it and moves it to Done. New stories go to the outcome owner.
+4. **Your agent moves the cards.** Ask it to add a story, pick one up, or move one on. It moves a story to Ready when it has an epic, a clear done-when and a reason it helps the epic, and to Done when every done-when item is met, with proof. Nobody signs off, and nobody moves cards by hand. Epic unclear? Ask your agent to flag it for coaching.
 5. **Setup getting in the way?** Add a note to the System feedback story. The system owner reviews it every week.
 6. **The system owner** keeps How we work short and current, adds and retires domains with `/new-domain` and `/archive-domain` (with the outcome owner's yes; nothing is ever deleted), and brings in other agents with [docs/connecting-other-agents.md](docs/connecting-other-agents.md).
 
@@ -105,9 +105,9 @@ Keep images, videos, PDFs and spreadsheets wherever the team already stores file
 
 ## Ground rules baked in
 
-- Two roles: the outcome owner moves work to Ready and to Done, and is accountable for every Done; the system owner owns How we work, access, security and token usage. Team members move their own stories in between.
+- Two roles: the outcome owner owns the epics, ranks the stories in each and is the only one who cancels a Ready story; the system owner owns How we work, access, security and token usage. No sign-offs: agents move stories against written criteria.
 - The team works on the board; only the system owner works on the system. Teammates report problems on the System feedback story.
-- Agents change a status only when the person they work for says so, and only a move that person may make.
+- Agents move a story only when the person they work for asks and the criteria are met. Work limits per team: Ready 8, In Progress 6 to start.
 - Every person and agent has its own login and only the access written for it on the Access page, at one of three levels.
 - Agents ask the person they work for before deleting, publishing, sending, spending money or changing billing.
 - Secrets never go in the repo, the board or chat.

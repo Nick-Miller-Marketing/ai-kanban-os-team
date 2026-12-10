@@ -40,7 +40,7 @@ Take your time with the interview. You can skip any vision question and come bac
 
 | ClickUp | Holds |
 | --- | --- |
-| Space statuses | to do, ready, doing, blocked, done |
+| Space statuses | to do, ready, in progress, blocked, done |
 | "Vision" Doc, at Space level | Your vision |
 | One Folder per domain | Everything for that domain, Infrastructure included |
 | "<Domain> - Context" Doc in each Folder | The domain's definition of success at the top, then one sub-page per fact |
@@ -58,7 +58,7 @@ A few things that look odd but are on purpose:
 
 - Open your first story and start work on it. Setup gives you the link.
 - Share the Vision Doc and every Context Doc with the workspace (see "What you need"), so teammates and their agents can read them.
-- The outcome owner moves tasks to ready and to done. Team members move the tasks they work on from ready to doing, and between doing and blocked. Agents move a task only when the person they work for says so.
+- Nobody signs off. Agents move tasks when the criteria on How we work are met: to ready when the task has an epic, a clear done-when and a reason it helps the epic, and to done when every done-when item is met. People don't move tasks by hand. The outcome owner owns the epic Lists and is the only one who cancels a task once it's in ready. ClickUp lets an assignee with comment access change their own task's status, so the agents' rule is what protects the board.
 - Add new facts as new sub-pages in the domain's Context Doc.
 - Close each working session with `end-session` in Claude Code, so notes land on the stories you worked on.
 
