@@ -8,16 +8,16 @@ AI tools, plans and prices change every few months, so this repo doesn't recomme
 
 These are the same for every team, whatever tools you use:
 
-- One board: vision, domains with definitions of success, epics, stories, context.
+- One board: vision, business areas with definitions of success, projects, tasks, context.
 - One How we work page on the board with the rules every agent follows, and one Access page; only the system owner edits them.
 - Two roles: an outcome owner and a system owner (`docs/roles.md`).
-- Work logged where it happens: dated notes on the story, signed by person and agent.
-- Lean pages: stories and context pages trimmed at about 2,500 words.
+- Work logged where it happens: dated notes on the task, signed by person and agent.
+- Lean pages: tasks and context pages trimmed at about 2,500 words.
 - Ask before anything that can't be undone.
 
 ## What the system owner decides for the team
 
-Write each answer down where the team can find it: a context page on the board under the Infrastructure domain works well. Revisit every few months, because the options change.
+Write each answer down where the team can find it: a context page on the board under the Infrastructure business area works well. Revisit every few months, because the options change.
 
 ### Plans and seats
 
@@ -38,14 +38,14 @@ Write each answer down where the team can find it: a context page on the board u
 
 The system owner keeps the team's AI use efficient. Things that help, whatever the platform:
 
-- **Keep pages lean.** Trimming stories and context pages at about 2,500 words is the biggest saver, because every agent reads them, every session.
+- **Keep pages lean.** Trimming tasks and context pages at about 2,500 words is the biggest saver, because every agent reads them, every session.
 - **Read as markdown.** Board connectors that offer a markdown read cost far less than raw page data.
 - **Search narrow.** A few results at a time; open only the pages needed.
-- **Fresh sessions.** Start a new session for a new task instead of carrying a long one forward.
+- **Fresh sessions.** Start a new session for each task instead of carrying a long one forward.
 - **Only the tools you need.** Each connected tool adds to every session's cost. Connect tools in the folders that need them, not everywhere.
 - **Watch the numbers.** If your plan has a usage dashboard or admin report, look at it regularly and ask the heaviest users what's driving it. Usually it's a long page or a tool that loads too much.
 - **Set budgets where you can.** If your platform lets you set spending limits per person or per key, set them. Raising one is a money decision: get the outcome owner's yes.
 
 ## Write it down
 
-Whatever you decide, write it on the board: one context page, "How our AI setup works", under the Infrastructure domain, with the date of each decision. That's the page a new team member reads first.
+Whatever you decide, write it on the board: one context page, "How our AI setup works", under the Infrastructure business area, with the date of each decision. That's the page a new team member reads first.

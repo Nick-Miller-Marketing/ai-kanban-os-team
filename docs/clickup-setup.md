@@ -30,9 +30,9 @@ Type `/setup` in Claude Code and say you use ClickUp. Setup then:
 
 1. Checks the connector is signed in to your workspace.
 2. Asks which Space to use. An empty Space is best. It creates a new one only if you say yes.
-3. Interviews you, one question at a time: you, your business, your vision, your domains (the big areas of your work) and their definitions of success, a few facts per domain, your first epic and its stories.
+3. Interviews you, one question at a time: you, your business, your vision, your business areas (the big areas of your work) and their definitions of success, a few facts per business area, your first project and its tasks.
 4. Shows you the full plan, including the status change, and waits for your yes.
-5. Builds the board, checks it, and creates one folder per domain in your repo.
+5. Builds the board, checks it, and creates one folder per business area in your repo.
 
 Take your time with the interview. You can skip any vision question and come back to it later.
 
@@ -42,10 +42,10 @@ Take your time with the interview. You can skip any vision question and come bac
 | --- | --- |
 | Space statuses | to do, ready, in progress, blocked, done |
 | "Vision" Doc, at Space level | Your vision |
-| One Folder per domain | Everything for that domain, Infrastructure included |
-| "<Domain> - Context" Doc in each Folder | The domain's definition of success at the top, then one sub-page per fact |
-| One List per epic, in its domain's Folder | The epic's definition of done in the List description |
-| One task per story, in its epic's List | A short current-state block and the done-when |
+| One Folder per business area | Everything for that business area, Infrastructure included |
+| "<Area> - Context" Doc in each Folder | The business area's definition of success at the top, then one sub-page per fact |
+| One List per project, in its business area's Folder | The project's definition of done in the List description |
+| A task in that List | One task on your board: a short current-state block and the done-when |
 
 A few things that look odd but are on purpose:
 
@@ -56,11 +56,11 @@ A few things that look odd but are on purpose:
 
 ## After setup
 
-- Open your first story and start work on it. Setup gives you the link.
+- Open your first task and start work on it. Setup gives you the link.
 - Share the Vision Doc and every Context Doc with the workspace (see "What you need"), so teammates and their agents can read them.
-- Nobody signs off. Agents move tasks when the criteria on How we work are met: to ready when the task has an epic, a clear done-when and a reason it helps the epic, and to done when every done-when item is met. People don't move tasks by hand. The outcome owner owns the epic Lists and is the only one who cancels a task once it's in ready. ClickUp lets an assignee with comment access change their own task's status, so the agents' rule is what protects the board.
-- Add new facts as new sub-pages in the domain's Context Doc.
-- Close each working session with `end-session` in Claude Code, so notes land on the stories you worked on.
+- Nobody signs off. Agents move tasks when the criteria on How we work are met: to ready when the task has a project, a clear done-when and a reason it helps the project, and to done when every done-when item is met. People don't move tasks by hand. The outcome owner owns the project Lists and is the only one who cancels a task once it's in ready. ClickUp lets an assignee with comment access change their own task's status, so the agents' rule is what protects the board.
+- Add new facts as new sub-pages in the business area's Context Doc.
+- Close each working session with `end-session` in Claude Code, so notes land on the tasks you worked on.
 
 ## Teammates
 
